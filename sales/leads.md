@@ -58,6 +58,16 @@ Holatlar: YANGI → JAVOB_BERILDI → DIRECT_YUBORILDI (Begzodjon) → QIZIQDI �
 | sigmasty1e, Asadulloh Ismoilov, Avazov Asadbek, Shohjahon Qahhorov, SMM / Mobilografiya, Sayfullo Toshtemirov, shohobidinov001 | DIRECT_YUBORILDI 09-dek | 2 hafta oldin follow-up olgan, javob bermagan. 49k taklif yuborildi |
 | Yusuf Ismailjanov | — | "band" degan, bepul dars yuborilgan (1 hafta oldin) |
 | komila_baltayeva | XATO | Boshqa do'kon reklamasiga javob yozgan (mijoz emas); unga 09-dek xato bilan 49k xabari ketdi |
+| javohir_ibodullayev_77 | DIRECT_YUBORILDI 09-dek 00:30 | Obuna tekshiruvida qolib ketgan edi; to'g'ridan-to'g'ri dars + 49k |
+| u_kinomax | DIRECT_YUBORILDI 09-dek | "nima to'xtatdi?" savoli + 49k |
+| dntsulton_3 | DIRECT_YUBORILDI 09-dek | 199k ni o'qib jim qolgan; 49k |
+| imkamronbek_ | = SMM / Mobilografiya akkaunti (allaqachon yozilgan) | |
+| nurlan_yusupov1 | YETMADI | Notanishlardan xabar qabul qilmaydi — faqat kommentda javob mumkin |
+| sherzodthe97 | Direct suhbat topilmadi | |
+
+## ERTAGA YOZILADI (kunduzi, 10–12 tadan, takrorni tekshirib)
+1_saidmur0dovv_7oo_, 072asd, ue_a02, _akhmedov_a_o, shaxzod_nur_official, 11.gulomovich, abbos.0_3, bmw58048, nodir_yodgorovich, ozodbek_13.10, diller_linza_uz, oib_171, _asqarbe, pubgstreeemerka, djuraev_pro, azizbekabbosov1, sonmazemine, maxamadjonov.lv, mryvcy67, khaydarov1v, quvonch.ubaydullayev, zubayr__7l, ___ilkhomov1c_, asan.abdisalyamov, elmurodbekmamatmurodov, _m1_barsa__v1da_, bloxfruitpatrickjane, _aurelle_noir_, abduqaxor85, fatsjump, iam_kkon, s_oktamovich, a009zb, pokraska_krishu, 19.678399, al1kxa
+
 Eslatma: Windsor Direct'ni o'qiy olmaydi; Direct faqat brauzer orqali ko'riladi. Karta raqami bazada SAQLANMAYDI.
 
 ## Rad etish sabablari (o'rganish uchun)
