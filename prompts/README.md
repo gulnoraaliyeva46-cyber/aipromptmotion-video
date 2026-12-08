@@ -31,8 +31,8 @@ undan savol so'ralmasin, inputlar so'ralmasin — yetishmagan narsani o'zing sta
 | id | prompt (library/) | holat |
 |---|---|---|
 | m01_showreel | 01_showreel.md | TAYYOR 2026-12-08, joylash 9-dek 16:20 |
-| m02_ui_morph | 02_ui_morph.md | TAYYOR 2026-12-09, joylash 10-dek 16:20 |
-| m03_keynote_launch | 03_keynote_launch.md | TAYYOR 2026-12-09, joylash 10-dek 21:40 |
+| m02_ui_morph | 02_ui_morph.md | TAYYOR 2026-12-09, joylash 10-dek 16:20 — post-task YARATILMADI (ruxsat kerak) |
+| m03_keynote_launch | 03_keynote_launch.md | TAYYOR 2026-12-09, joylash 10-dek 21:40 — post-task YARATILMADI (ruxsat kerak) |
 | m04_product_sting | 05_product_sting.md | KUTILMOQDA (mahsulot = AIPromptMotion 1.0 kursi, ranglar brendga moslanadi) |
 | m05_cocktail | 07_cocktail_recipe.md | KUTILMOQDA (vertikal, 30 s) |
 | m06_showreel_v2 | 01_showreel.md | KUTILMOQDA — m01 dan butunlay boshqa g'oya |
