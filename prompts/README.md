@@ -14,6 +14,12 @@ undan savol so'ralmasin, inputlar so'ralmasin — yetishmagan narsani o'zing sta
 - Texnika: bitta HTML canvas, `render(t)` sof funksiya, Playwright bilan kadr → ffmpeg (namuna: `motion-src/m01_showreel/`). Har sahna alohida mp4, concat `-c copy`, keyin ovoz. To'liq renderdan oldin 6–8 kalit kadrni ko'rib tekshir.
 - Har bir videoning manba kodi `motion-src/<id>/` ga, tayyor video `reels/<id>.mp4` ga (20–25 MB dan kichik; crf 21).
 
+## SOTUV QOIDASI (2026-12-09 tahlildan keyin — majburiy)
+- Har video SOTADI: muammo → natija (oldin/keyin) → "buni 1 kunda özingiz qilasiz" → CTA. Faqat "chiroyli" bo'lmasin.
+- Ovoz: o'zbekcha diktor ovozi bilan tushuntirish (ElevenLabs connector — creative_generate_speech, o'zbek tilini qo'llaydigan model/ovoz; ishlamasa ekran matni + beat). Ovoz 0-soniyadan boshlanadi.
+- Hook 0–1.5 s ichida aniq raqam/natija ("30 ta video 1 buyruqda"). Eng yaxshi ishlagan mavzular: "5 ta montaj uslubi", "bir vaqtda ko'p video", "telefon videosi → kino".
+- CTA bitta: izohga «KURS» deb yozing. Narxni videoda aytma (Direct'da aytiladi).
+
 ## Joylash (posting)
 - Video GitHub Pages orqali: `https://gulnoraaliyeva46-cyber.github.io/aipromptmotion-video/reels/<id>.mp4` (push'dan keyin 1–2 daqiqa).
 - Joylash = bir martalik scheduled task (create_trigger, run_once_at), prompti mavjud postlar bilan bir xil:
