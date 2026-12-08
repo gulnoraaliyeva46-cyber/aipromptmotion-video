@@ -8,7 +8,7 @@ Holatlar: YANGI → JAVOB_BERILDI → DIRECT_YUBORILDI (Begzodjon) → QIZIQDI �
 | u_kinomax | 2026-11 | JAVOB_BERILDI | shaxsiy Direct kerak (49k taklif) |
 | pokraska_krishu | 2026-11 | JAVOB_BERILDI | shaxsiy Direct kerak (49k taklif) |
 | 1_saidmur0dovv_7oo_ | 2026-11 | JAVOB_BERILDI | shaxsiy Direct kerak (49k taklif) |
-| sigmasty1e | 2026-11 | JAVOB_BERILDI | shaxsiy Direct kerak (49k taklif) |
+| sigmasty1e | 2026-11 | DIRECT_YUBORILDI 2026-12-09 00:3x (49k taklif) | shaxsiy Direct kerak (49k taklif) |
 | 072asd | 2026-11 | JAVOB_BERILDI | shaxsiy Direct kerak (49k taklif) |
 | nurlan_yusupov1 | 2026-11 | JAVOB_BERILDI | shaxsiy Direct kerak (49k taklif) |
 | 19.678399 | 2026-11 | JAVOB_BERILDI | shaxsiy Direct kerak (49k taklif) |
@@ -26,7 +26,7 @@ Holatlar: YANGI → JAVOB_BERILDI → DIRECT_YUBORILDI (Begzodjon) → QIZIQDI �
 | diller_linza_uz | 2026-11 | JAVOB_BERILDI | shaxsiy Direct kerak (49k taklif) |
 | oib_171 | 2026-11 | JAVOB_BERILDI | shaxsiy Direct kerak (49k taklif) |
 | _asqarbe | 2026-11 | JAVOB_BERILDI | shaxsiy Direct kerak (49k taklif) |
-| javohir_ibodullayev_77 | 2026-11 | JAVOB_BERILDI | ISSIQ — 3 marta 'Kurs' yozgan (oxirgisi 8-dek, javobsiz edi) |
+| javohir_ibodullayev_77 | 2026-11 | JAVOB_BERILDI (kommentga hali javob yo'q — Begzodjon yozishi kerak) | ISSIQ — 3 marta 'Kurs' yozgan (oxirgisi 8-dek, javobsiz edi) |
 | pubgstreeemerka | 2026-11 | JAVOB_BERILDI | shaxsiy Direct kerak (49k taklif) |
 | djuraev_pro | 2026-11 | JAVOB_BERILDI | shaxsiy Direct kerak (49k taklif) |
 | azizbekabbosov1 | 2026-11 | JAVOB_BERILDI | shaxsiy Direct kerak (49k taklif) |
@@ -47,6 +47,18 @@ Holatlar: YANGI → JAVOB_BERILDI → DIRECT_YUBORILDI (Begzodjon) → QIZIQDI �
 | iam_kkon | 2026-11 | JAVOB_BERILDI | shaxsiy Direct kerak (49k taklif) |
 | s_oktamovich | 2026-11 | JAVOB_BERILDI | shaxsiy Direct kerak (49k taklif) |
 | a009zb | 2026-11 | JAVOB_BERILDI | shaxsiy Direct kerak (49k taklif) |
+
+
+## Direct suhbatlar (2026-12-09 tunda tekshirildi, Mac brauzeri orqali)
+| kim | holat | izoh |
+|---|---|---|
+| Romchi Ismoil (romchi_ismoil_) | DIRECT_YUBORILDI 09-dek | 25-noyabrda «Ha» degan, 2 hafta javobsiz qolgan! Bepul dars + 49k yuborildi. ENG ISSIQ |
+| Sirojiddin Qodirov (onlinematematika2025) | DIRECT_YUBORILDI 09-dek | O'zini rivojlantirish uchun qiziqqan; oldin 199k aytilgan. 49k yuborildi. ISSIQ |
+| mamatqul0vvv | DIRECT_YUBORILDI 09-dek | "Vaqtim yo'q ekan" degan; band odamlar uchun ekanini aytdik + 49k |
+| sigmasty1e, Asadulloh Ismoilov, Avazov Asadbek, Shohjahon Qahhorov, SMM / Mobilografiya, Sayfullo Toshtemirov, shohobidinov001 | DIRECT_YUBORILDI 09-dek | 2 hafta oldin follow-up olgan, javob bermagan. 49k taklif yuborildi |
+| Yusuf Ismailjanov | — | "band" degan, bepul dars yuborilgan (1 hafta oldin) |
+| komila_baltayeva | XATO | Boshqa do'kon reklamasiga javob yozgan (mijoz emas); unga 09-dek xato bilan 49k xabari ketdi |
+Eslatma: Windsor Direct'ni o'qiy olmaydi; Direct faqat brauzer orqali ko'riladi. Karta raqami bazada SAQLANMAYDI.
 
 ## Rad etish sabablari (o'rganish uchun)
 - (hali yo'q)
