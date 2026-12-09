@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#0B0B0C}canvas{display:block}</style>
+</head><body><canvas id="c"></canvas>
+<script>
+// m05_cocktail — "Viral Reels kokteyli": a 30 s recipe explainer. Empty glass -> finished drink; every ingredient is a part of a viral reel.
+const W=1080,H=1920,FPS=30;
+const cv=document.getElementById('c');cv.width=W;cv.height=H;let X=cv.getContext('2d');const MX=X;const LQ=document.createElement('canvas');LQ.width=1080;LQ.height=1920;const LQX=LQ.getContext('2d');
+const CR='#F2EFEA',INK='#0B0B0C',GOLD='#C9B38A',DG='#8A7550',GREY='#8A8A8E';
+const UI='Inter, sans-serif',DISP='"Inter Display", Inter, sans-serif',ANTON='Anton, sans-serif',MONO='"Anonymous Pro", monospace';
+const TAU=Math.PI*2;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));const lerp=(a,b,t)=>a+(b-a)*t;const P=(t,a,b)=>clamp((t-a)/(b-a));
+const eOut=t=>1-Math.pow(1-t,3),eIn=t=>t*t*t,eIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,eExp=t=>t>=1?1:1-Math.pow(2,-10*t);
+function stepS(t,w=20,z=0.74){if(t<=0)return 0;const wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*t)*(Math.cos(wd*t)+(z*w/wd)*Math.sin(wd*t))}
+function hash(n){let x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];const rgb=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;const mixC=(a,b,t)=>a.map((v,i)=>lerp(v,b[i],t));
+function rr(x,y,w,h,r){X.beginPath();X.roundRect(x,y,w,h,Math.max(0,Math.min(r,w/2,h/2)))}
+function txt(s,x,y,font,col,align='center',ls='0px'){X.font=font;X.fillStyle=col;X.textAlign=align;X.letterSpacing=ls;X.fillText(s,x,y);X.letterSpacing='0px'}
+
+// ---------- glass geometry ----------
+const GC=400,GTOP=800,GBOT=1590,TW=250,BW=214; // inner half-widths top/bottom
+const halfW=y=>lerp(BW,TW,(GBOT-y)/(GBOT-GTOP));
+const MLPX=4.1;
+// ingredients: [name, amount label, ml, colour, t0 (pour start), t1 (pour end), note]
+const ING=[
+ ['Muz','3 kub',0,'#DDE3E6',2.2,3.6,'Claude Code — sovuq bosh'],
+ ['Hook','30 ml',30,'#C9B38A',5.6,7.4,'0–2 soniya, pauza yöq'],
+ ['Subtitr','45 ml',45,'#EDE6D8',9.0,10.9,'ş ç ġ ö — yangi alifbo'],
+ ['Beat','30 ml',30,'#7A6444',12.6,14.3,'numpy bilan, tekin'],
+ ['Yumor','1 çimdik',0,'#F2EFEA',16.4,17.6,'kamroq — kulgili, köp — sirk'],
+ ['CTA','1 tilim',0,'#C9B38A',19.6,20.6,'«KURS» deb yozing'],
+];
+const STEP_T=[1.9,5.3,8.7,12.3,16.1,19.3]; // card appears
+function levelAt(t){let v=0;ING.forEach(g=>{if(g[2])v+=g[2]*eIO(P(t,g[4],g[5]))});return v}
+function stirK(t){return eIO(P(t,21.6,23.4))}
+const LIQ=[...ING.filter(g=>g[2])];
+const MIX=hex('#B99A66');
+
+function bg(t){X.fillStyle=INK;X.fillRect(0,0,W,H);
+ const g=X.createRadialGradient(GC,1300,0,GC,1300,1100);const glow=0.10+0.22*eOut(P(t,23.4,24.4));g.addColorStop(0,`rgba(201,179,138,${glow})`);g.addColorStop(1,'rgba(201,179,138,0)');X.fillStyle=g;X.fillRect(0,0,W,H);
+ // bar counter
+ const cg=X.createLinearGradient(0,1640,0,H);cg.addColorStop(0,'#1A1814');cg.addColorStop(1,'#0B0B0C');X.fillStyle=cg;X.fillRect(0,1640,W,H-1640);
+ X.fillStyle='rgba(201,179,138,.35)';X.fillRect(0,1640,W,2);
+ // reflection of glass
+ X.save();X.globalAlpha=0.12;X.fillStyle=GOLD;X.beginPath();X.ellipse(GC,1668,260,18,0,0,TAU);X.fill();X.restore()}
+
+function glassPath(o=0){X.beginPath();X.moveTo(GC-TW-o,GTOP-o*0.2);X.lineTo(GC-BW-o,GBOT);X.quadraticCurveTo(GC-BW-o,GBOT+o+4,GC-BW+20,GBOT+o+4);X.lineTo(GC+BW-20,GBOT+o+4);X.quadraticCurveTo(GC+BW+o,GBOT+o+4,GC+BW+o,GBOT);X.lineTo(GC+TW+o,GTOP-o*0.2)}
+function drawGlassBack(t,dy){X.save();X.translate(0,dy);glassPath(14);X.closePath();X.fillStyle='rgba(242,239,234,.035)';X.fill();X.restore()}
+function drawGlassFront(t,dy){X.save();X.translate(0,dy);
+ X.strokeStyle='rgba(242,239,234,.75)';X.lineWidth=5;X.lineJoin='round';glassPath(14);X.stroke();
+ // thick base
+ const bg=X.createLinearGradient(0,GBOT,0,GBOT+60);bg.addColorStop(0,'rgba(242,239,234,.25)');bg.addColorStop(1,'rgba(242,239,234,.08)');X.fillStyle=bg;rr(GC-BW-14,GBOT+4,2*BW+28,52,20);X.fill();X.strokeStyle='rgba(242,239,234,.5)';X.lineWidth=3;X.stroke();
+ // rim
+ X.strokeStyle='rgba(242,239,234,.9)';X.lineWidth=4;X.beginPath();X.ellipse(GC,GTOP-3,TW+14,16,0,0,TAU);X.stroke();
+ // highlights
+ X.strokeStyle='rgba(255,255,255,.35)';X.lineWidth=14;X.lineCap='round';X.beginPath();X.moveTo(GC-TW+20,GTOP+70);X.lineTo(GC-BW+22,GBOT-80);X.stroke();
+ X.lineWidth=5;X.strokeStyle='rgba(255,255,255,.22)';X.beginPath();X.moveTo(GC+TW-34,GTOP+60);X.lineTo(GC+BW-30,GTOP+300);X.stroke();
+ // measurement ticks on glass
+ X.fillStyle='rgba(242,239,234,.35)';for(let ml=30;ml<=180;ml+=30){const y=GBOT-ml*MLPX;X.fillRect(GC+halfW(y)-30,y,22,3);txt(String(ml),GC+halfW(y)-40,y+9,`600 24px ${UI}`,'rgba(242,239,234,.4)','right')}
+ X.restore()}
+
+function liquid(t,dy){const lvl=levelAt(t);if(lvl<=0)return;X=LQX;X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,W,H);liquid0(t,dy,lvl);X=MX;X.drawImage(LQ,0,0)}
+function liquid0(t,dy,lvl){const sk=stirK(t);
+ X.save();X.translate(0,dy);X.beginPath();X.moveTo(GC-TW,GTOP);X.lineTo(GC-BW,GBOT);X.lineTo(GC+BW,GBOT);X.lineTo(GC+TW,GTOP);X.closePath();X.clip();
+ // surface wobble
+ let wob=0;ING.forEach(g=>{if(!g[2])return;const a=P(t,g[4],g[5]+1.4);if(a>0&&a<1)wob+=Math.sin(t*14)*10*(1-a)});wob+=Math.sin(t*9)*12*(P(t,21.6,22)*(1-P(t,23.2,24.2)));
+ const top=GBOT-lvl*MLPX;
+ // layers from bottom
+ let acc=0;const bands=[];LIQ.forEach((g,i)=>{const v=g[2]*eIO(P(t,g[4],g[5]));if(v<=0)return;bands.push([GBOT-(acc+v)*MLPX,GBOT-acc*MLPX,hex(g[3])]);acc+=v});
+ bands.forEach(([y0,y1,c],i)=>{const cc=mixC(c,MIX,sk);const gg=X.createLinearGradient(0,y0-14,0,y1+14);gg.addColorStop(0,rgb(cc,.0));gg.addColorStop(0.08,rgb(cc,.92));gg.addColorStop(0.92,rgb(cc,.92));gg.addColorStop(1,rgb(cc,0));X.fillStyle=gg;X.fillRect(GC-TW,y0-14,2*TW,y1-y0+28)});
+ // stirred overlay: one blended gradient
+ if(sk>0){const g2=X.createLinearGradient(0,top,0,GBOT);g2.addColorStop(0,rgb([214,190,140],.9*sk));g2.addColorStop(1,rgb([150,118,72],.95*sk));X.fillStyle=g2;X.fillRect(GC-TW,top,2*TW,GBOT-top);
+  // swirl lines
+  X.strokeStyle=`rgba(255,240,210,${0.35*sk*(1-P(t,23.6,24.4))})`;X.lineWidth=4;for(let i=0;i<5;i++){X.beginPath();for(let x=-TW;x<=TW;x+=10){const y=top+60+i*70+Math.sin(x*0.02+t*8+i)*18;x===-TW?X.moveTo(GC+x,y):X.lineTo(GC+x,y)}X.stroke()}}
+ // cover top above the wobbling surface
+ X.fillStyle=INK;X.globalCompositeOperation='destination-out';X.beginPath();X.moveTo(GC-TW-20,GTOP-60);for(let x=-TW-20;x<=TW+20;x+=12){X.lineTo(GC+x,top+Math.sin(x*0.025+t*6)*wob*0.6)}X.lineTo(GC+TW+20,GTOP-60);X.closePath();X.fill();X.globalCompositeOperation='source-over';
+ // meniscus
+ X.strokeStyle='rgba(255,248,230,.6)';X.lineWidth=3;X.beginPath();for(let x=-TW;x<=TW;x+=12){const y=top+Math.sin(x*0.025+t*6)*wob*0.6;x===-TW?X.moveTo(GC+x,y):X.lineTo(GC+x,y)}X.stroke();
+ // bubbles once done
+ const bub=P(t,23.4,24);if(bub>0){for(let i=0;i<26;i++){const ph=(t*0.35+hash(i))%1;const bx=GC+(hash(i*3)-0.5)*2*BW*0.9;const by=lerp(GBOT-10,top+10,ph);X.fillStyle=`rgba(255,250,235,${0.5*bub*(1-ph)})`;X.beginPath();X.arc(bx,by,3+hash(i*5)*5,0,TAU);X.fill()}}
+ X.restore();return top}
+
+// ice cubes: fall in, bob on the surface
+const ICE=[[-90,0.0,0.3],[70,0.25,-0.4],[-5,0.5,0.15]];
+function ice(t,dy){ICE.forEach(([ox,d,rot],i)=>{const t0=2.3+d;if(t<t0)return;const lvl=levelAt(t);const surf=GBOT-lvl*MLPX;
+  const fall=P(t,t0,t0+0.38);const restY=lvl>8?surf+10-i*8:GBOT-46-(i===2?70:0);const y=fall<1?lerp(-150,GBOT-46-(i===2?70:0),eIn(fall)):restY+Math.sin(t*3+i)*4;
+  const bounce=fall>=1?stepS(t-t0-0.38,16,0.35)-1:0;const r=rot+(1-fall)*2+Math.sin(t*2+i)*0.06+bounce*0.3;
+  X.save();X.translate(GC+ox,y+dy+bounce*14);X.rotate(r);const s=88;const g=X.createLinearGradient(-s/2,-s/2,s/2,s/2);g.addColorStop(0,'rgba(240,246,248,.85)');g.addColorStop(1,'rgba(190,205,212,.55)');X.fillStyle=g;rr(-s/2,-s/2,s,s,16);X.fill();X.strokeStyle='rgba(255,255,255,.9)';X.lineWidth=3;X.stroke();
+  X.fillStyle='rgba(255,255,255,.7)';rr(-s/2+12,-s/2+10,26,10,5);X.fill();txt('>_',0,14,`700 34px ${MONO}`,'rgba(11,11,12,.5)');X.restore()})}
+
+// bottle + stream for pour steps
+function bottle(t,dy){ING.forEach((g,i)=>{if(!g[2])return;const a=P(t,g[4]-0.6,g[4]),b=P(t,g[5],g[5]+0.6);if(a<=0||b>=1)return;
+ const tilt=eIO(a)*(1-eIO(b));const bx=lerp(1150,GC+150,eOut(a))+eIn(b)*500,by=lerp(520,600,tilt)-eIn(b)*200;const ang=lerp(0.2,-2.15,tilt);
+ X.save();X.translate(bx,by+dy);X.rotate(ang);
+ const c=hex(g[3]);X.fillStyle='rgba(30,28,24,.95)';rr(-70,-40,140,300,40);X.fill();X.strokeStyle='rgba(242,239,234,.6)';X.lineWidth=3;X.stroke();
+ X.fillStyle='rgba(30,28,24,.95)';rr(-26,-140,52,110,14);X.fill();X.stroke();X.fillStyle=GOLD;rr(-30,-150,60,26,8);X.fill();
+ X.fillStyle=rgb(c,.9);rr(-60,120,120,130,30);X.fill();
+ X.fillStyle=CR;rr(-56,10,112,90,10);X.fill();txt(g[0].toUpperCase(),0,66,`400 34px ${ANTON}`,INK);
+ X.restore();
+ // stream: from bottle mouth to surface
+ const pour=P(t,g[4],g[5]);if(pour>0&&pour<1){const mx=bx+Math.sin(ang)*150,my=by+dy-Math.cos(ang)*150;const lvl=levelAt(t);const sy=GBOT-lvl*MLPX+dy;
+  const w=10+Math.sin(t*30)*2;X.strokeStyle=rgb(c,.95);X.lineWidth=w;X.lineCap='round';X.beginPath();X.moveTo(mx,my);X.quadraticCurveTo(mx-30,my+60,GC+60,sy);X.stroke();
+  for(let k=0;k<8;k++){const ph=(t*3+hash(k+i*10))%1;const sx=GC+60+(hash(k*7)-0.5)*120*ph;const yy=sy-Math.sin(ph*Math.PI)*60;X.fillStyle=rgb(c,(1-ph)*0.8);X.beginPath();X.arc(sx,yy,4+hash(k)*4,0,TAU);X.fill()}}})}
+
+// humour: a pinch of sprinkles from fingers
+function pinch(t,dy){const g=ING[4];const a=P(t,g[4]-0.5,g[4]),b=P(t,g[5],g[5]+0.5);if(a<=0||b>=1)return;
+ const x=GC+40+(1-eOut(a))*600+eIn(b)*600,y=650+dy+Math.sin(t*20)*4*P(t,g[4],g[5]);
+ X.save();X.translate(x,y);X.fillStyle=CR;rr(-60,-14,90,28,14);X.fill();rr(-60,10,84,26,13);X.fill();X.fillStyle='#D8D2C8';X.beginPath();X.arc(-60,10,30,0,TAU);X.fill();X.restore();
+ for(let k=0;k<40;k++){const t0=g[4]+hash(k)*1.0;const ph=P(t,t0,t0+0.6);if(ph<=0||ph>=1)continue;const sx=x-30+(hash(k*3)-0.5)*60,sy=y+30+ph*(GBOT-levelAt(t)*MLPX+dy-y-30);X.fillStyle=k%3?CR:GOLD;X.fillRect(sx,sy,5,5)}
+ // tiny emoji-free laugh faces popping out of the glass
+ for(let k=0;k<5;k++){const t0=17.3+k*0.18;const ph=P(t,t0,t0+0.9);if(ph<=0||ph>=1)continue;const fx=GC+(hash(k*9)-0.5)*300,fy=GTOP-40-eOut(ph)*220+dy;X.save();X.globalAlpha=1-ph;X.translate(fx,fy);X.fillStyle=GOLD;X.beginPath();X.arc(0,0,30,0,TAU);X.fill();X.strokeStyle=INK;X.lineWidth=5;X.lineCap='round';
+  X.beginPath();X.moveTo(-14,-8);X.lineTo(-6,-4);X.lineTo(-14,0);X.moveTo(14,-8);X.lineTo(6,-4);X.lineTo(14,0);X.stroke();X.fillStyle=INK;X.beginPath();X.arc(0,8,11,0,Math.PI);X.fill();X.restore()}}
+
+// garnish: citrus wheel "CTA" + straw
+function garnish(t,dy){const g=ING[5];const a=stepS(t-g[4],12,0.6);if(t<g[4])return;
+ const x=GC+TW-6,y=lerp(300,GTOP-6,clamp(a,0,1.2))+dy;X.save();X.translate(x,y);X.rotate(lerp(-1.4,-0.35,clamp(a)));
+ X.fillStyle=GOLD;X.beginPath();X.arc(0,0,96,0,TAU);X.fill();X.fillStyle='#E8DCC2';X.beginPath();X.arc(0,0,84,0,TAU);X.fill();
+ for(let k=0;k<8;k++){X.fillStyle=k%2?'#D4C09A':'#DCC9A4';X.beginPath();X.moveTo(0,0);X.arc(0,0,76,k*TAU/8+0.05,(k+1)*TAU/8-0.05);X.closePath();X.fill()}
+ X.fillStyle=INK;X.beginPath();X.arc(0,0,16,0,TAU);X.fill();X.fillStyle=INK;X.fillRect(-100,-8,30,16);
+ X.restore();
+ // CTA flag on a pick
+ const fa=eOut(P(t,g[4]+0.3,g[4]+0.8));if(fa>0){X.save();X.translate(x-10,y-10);X.rotate(-0.25);X.strokeStyle=CR;X.lineWidth=5;X.beginPath();X.moveTo(0,0);X.lineTo(0,-170*fa);X.stroke();
+  X.fillStyle=CR;X.beginPath();X.moveTo(0,-170*fa);X.lineTo(130*fa,-140*fa);X.lineTo(0,-110*fa);X.closePath();X.fill();if(fa>0.9)txt('CTA',44,-132,`400 30px ${ANTON}`,INK);X.restore()}
+ // straw
+ const sa=eOut(P(t,g[4]+0.5,g[4]+1.0));if(sa>0){X.save();X.translate(GC-90,GTOP-260+(1-sa)*-300+dy);X.rotate(0.22);X.fillStyle=INK;X.strokeStyle=CR;X.lineWidth=3;rr(-14,0,28,700,10);X.fill();X.stroke();
+  for(let k=0;k<12;k++){X.fillStyle=GOLD;X.save();X.beginPath();X.rect(-14,0,28,700);X.clip();X.fillRect(-14,20+k*56,28,18);X.restore()}X.restore()}}
+
+// bar spoon stirring
+function spoon(t,dy){const a=P(t,21.3,21.6),b=P(t,23.3,23.7);if(a<=0||b>=1)return;const ang=t*9;const x=GC+Math.cos(ang)*110,top=GTOP-420-(1-eOut(a))*500-eIn(b)*600+dy;
+ X.save();X.strokeStyle=CR;X.lineWidth=8;X.lineCap='round';X.beginPath();for(let k=0;k<=40;k++){const yy=top+k*16;const xx=x+Math.sin(k*1.2)*3;k?X.lineTo(xx,yy):X.moveTo(xx,yy)}X.stroke();X.fillStyle=GOLD;X.beginPath();X.arc(x,top-14,18,0,TAU);X.fill();X.restore()}
+
+// left-top: header + recipe list
+function header(t){
+ // hook 0-1.9: big
+ const hk=eExp(P(t,0,0.35));const sh=eIO(P(t,1.6,2.2));
+ const s=lerp(1,0.42,sh),y0=lerp(560,150,sh);X.save();X.translate(540,y0);X.scale(s,s);
+ txt('VIRAL REELS',0,-(1-hk)*80,`400 190px ${ANTON}`,CR);txt('KOKTEYLI',0,190+(1-hk)*120,`400 230px ${ANTON}`,GOLD);X.restore();
+ if(t<2.2){const sa=eExp(P(t,0.35,0.7))*(1-sh);X.globalAlpha=sa;txt('6 ingredient · 1 buyruq · 30 ta video',540,920,`700 46px ${UI}`,'rgba(242,239,234,.8)');X.globalAlpha=1}
+ // list
+ if(t>=2.0){const la=eOut(P(t,2.0,2.4));X.globalAlpha=la;txt('RETSEPT',730,330,`400 40px ${ANTON}`,GOLD,'left','4px');X.fillStyle='rgba(201,179,138,.5)';X.fillRect(730,345,300,2);X.globalAlpha=1;
+  ING.forEach((g,i)=>{const t0=g[5]+0.2;const p=eOut(P(t,t0,t0+0.35));if(p<=0)return;const y=400+i*62;X.save();X.globalAlpha=p;X.translate((1-p)*40,0);
+   X.strokeStyle=GOLD;X.lineWidth=5;X.lineCap='round';X.lineJoin='round';X.beginPath();X.moveTo(732,y-14);X.lineTo(744,y-2);X.lineTo(764,y-28);X.stroke();
+   txt(g[1],780,y,`700 32px ${UI}`,CR,'left');X.font=`700 32px ${UI}`;const w=X.measureText(g[1]+' ').width;txt(g[0],780+w,y,`500 32px ${UI}`,'rgba(242,239,234,.65)','left');X.restore()})}}
+
+// right column: current ingredient callout
+function callout(t,dy){let idx=-1;STEP_T.forEach((s,i)=>{if(t>=s)idx=i});if(idx<0||t>21.3)return;const g=ING[idx];const s0=STEP_T[idx],s1=idx<5?STEP_T[idx+1]:21.3;
+ const inn=eExp(P(t,s0,s0+0.45)),out=eIn(P(t,s1-0.3,s1));const x=730+(1-inn)*400-out*400,y=860;
+ X.save();X.globalAlpha=1-out;
+ txt(`${idx+1}/6`,x,y,`700 30px ${MONO}`,GOLD,'left');
+ txt(g[0],x,y+92,`400 96px ${ANTON}`,CR,'left');
+ // amount counter
+ let amt=g[1];if(g[2]){const v=Math.round(g[2]*eIO(P(t,g[4],g[5])));amt=`${v} ml`}
+ X.fillStyle=GOLD;rr(x,y+128,300,92,46);X.fill();txt(amt,x+150,y+190,`800 52px ${DISP}`,INK);
+ // note, wrapped
+ const words=g[6].split(' ');let line='',ly=y+290;X.font=`500 34px ${UI}`;words.forEach(w=>{const tt=line?line+' '+w:w;if(X.measureText(tt).width>320){txt(line,x,ly,`500 34px ${UI}`,'rgba(242,239,234,.75)','left');line=w;ly+=46}else line=tt});txt(line,x,ly,`500 34px ${UI}`,'rgba(242,239,234,.75)','left');
+ // leader line to glass
+ if(g[2]){const lv=GBOT-(levelAt(t)-g[2]*eIO(P(t,g[4],g[5]))/2)*MLPX+dy;const k=eOut(P(t,g[4],g[4]+0.4));X.strokeStyle='rgba(201,179,138,.8)';X.lineWidth=3;X.setLineDash([8,8]);X.beginPath();X.moveTo(x-16,y+175);X.lineTo(lerp(x-16,GC+TW-30,k),lerp(y+175,lv,k));X.stroke();X.setLineDash([]);X.fillStyle=GOLD;X.beginPath();X.arc(lerp(x-16,GC+TW-30,k),lerp(y+175,lv,k),8,0,TAU);X.fill()}
+ X.restore()}
+
+// mid: like & follow pill drops over the counter
+function likePill(t){const a=stepS(t-14.6,13,0.6),b=eIn(P(t,15.9,16.2));if(t<14.6||b>=1)return;X.save();X.translate(540,1780+(1-clamp(a))*200+b*200);
+ X.fillStyle=CR;rr(-420,-62,840,124,62);X.fill();const hb=1+0.25*Math.max(0,Math.sin(P(t,14.9,15.3)*Math.PI));X.save();X.translate(-340,0);X.scale(hb,hb);X.fillStyle=DG;X.beginPath();X.moveTo(0,22);X.bezierCurveTo(-46,-8,-28,-44,0,-22);X.bezierCurveTo(28,-44,46,-8,0,22);X.fill();X.restore();
+ txt('Like bosing va obuna böling',35,16,`800 46px ${UI}`,INK);X.restore()}
+
+// done: TAYYOR + sparkle, then whole scene slides away into end card
+function done(t,dy){const a=eExp(P(t,23.5,24.0));if(a<=0)return;
+ for(let k=0;k<10;k++){const ph=((t-23.5)*0.8+hash(k))%1;const sx=GC+(hash(k*4)-0.5)*560,sy=GTOP-80+(hash(k*6)-0.5)*500+dy;const s=Math.sin(ph*Math.PI)*22*a;X.fillStyle=k%2?GOLD:CR;X.save();X.translate(sx,sy);X.beginPath();for(let i=0;i<8;i++){const r=i%2?s*0.22:s,an=i*Math.PI/4;X.lineTo(Math.cos(an)*r,Math.sin(an)*r)}X.closePath();X.fill();X.restore()}
+ X.save();X.globalAlpha=a;txt('TAYYOR:',745,1080+(1-a)*40,`400 72px ${ANTON}`,GOLD,'left');txt('30 TA',745,1190+(1-a)*60,`400 104px ${ANTON}`,CR,'left');txt('VIDEO',745,1298+(1-a)*80,`400 104px ${ANTON}`,CR,'left');
+ const b=eExp(P(t,24.2,24.7));X.globalAlpha=b;txt('Montajçi: 0 ta',745,1360,`600 34px ${UI}`,'rgba(242,239,234,.7)','left');txt('Vaqt: 1 kun',745,1406,`600 34px ${UI}`,'rgba(242,239,234,.7)','left');X.restore()}
+
+function endcard(t){const u=t-25.6;if(u<0)return;
+ const wipe=eIO(P(u,0,0.5));X.fillStyle=INK;X.beginPath();X.arc(GC,1200,wipe*2300,0,TAU);X.fill();if(wipe<0.3)return;
+ const lx=540,ly=680;const dp=eIO(P(u,0.3,0.9));X.strokeStyle=CR;X.lineWidth=9;X.lineCap='round';X.beginPath();X.arc(lx,ly,150,-Math.PI/2,-Math.PI/2+TAU*dp);X.stroke();
+ const tp=stepS(u-0.55,18,0.6);X.save();X.translate(lx+4,ly);X.scale(tp*0.636,tp*0.636);X.fillStyle=CR;X.beginPath();X.moveTo(-58,-108);X.lineTo(114,0);X.lineTo(-58,108);X.closePath();X.fill();X.restore();
+ [[-26,-88],[0,-101],[26,-88]].forEach(([yy,x0],i)=>{const p=eExp(P(u,0.75+i*0.06,1.15+i*0.06));if(p<=0)return;X.strokeStyle=GOLD;X.lineWidth=13;X.beginPath();X.moveTo(lx+x0-(1-p)*80,ly+yy);X.lineTo(lx-51-(1-p)*80,ly+yy);X.stroke()});
+ const chars=[];[['AIPrompt',CR],['Motion',GOLD]].forEach(([s,c])=>[...s].forEach(ch=>chars.push([ch,c])));X.font=`900 112px ${DISP}`;X.letterSpacing='-3px';
+ const ws=chars.map(([ch])=>X.measureText(ch).width);const tw=ws.reduce((a,b)=>a+b,0);let xx=(W-tw)/2;const by=1000;X.save();X.beginPath();X.rect(0,by-120,W,150);X.clip();X.textAlign='left';
+ chars.forEach(([ch,c],i)=>{const p=eExp(P(u,0.7+i*0.025,1.15+i*0.025));X.fillStyle=c;X.fillText(ch,xx,by+(1-p)*150);xx+=ws[i]});X.restore();X.letterSpacing='0px';
+ const f=eExp(P(u,1.2,1.6));X.globalAlpha=f;txt('@aipromptmotion',W/2,1090+(1-f)*30,`800 50px ${DISP}`,GOLD);X.globalAlpha=1;
+ const k=stepS(u-1.5,14,0.62);if(u>1.5){X.save();X.translate(540,1290);X.scale(clamp(k,0,1.2),clamp(k,0,1.2));X.fillStyle=GOLD;rr(-440,-82,880,164,82);X.fill();txt('Izohga «KURS» deb yozing',0,20,`800 60px ${DISP}`,INK);
+  const bb=Math.abs(Math.sin(u*6))*14;X.beginPath();X.moveTo(-24,110+bb);X.lineTo(24,110+bb);X.lineTo(0,140+bb);X.closePath();X.fill();X.restore()}
+ const g=eExp(P(u,1.9,2.4));X.globalAlpha=g;txt('Retsept — AIPromptMotion 1.0 kursida',W/2,1480+(1-g)*30,`600 38px ${UI}`,'rgba(242,239,234,.7)');
+ X.fillStyle='rgba(242,239,234,.08)';rr(110,1560+(1-g)*30,860,150,75);X.fill();txt('Saqlab qöying yoki',W/2,1624+(1-g)*30,`700 44px ${UI}`,CR);txt('döstingizga yuboring',W/2,1680+(1-g)*30,`700 44px ${UI}`,CR);X.globalAlpha=1}
+
+function render(t){X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.filter='none';X.globalCompositeOperation='source-over';X.textBaseline='alphabetic';
+ bg(t);
+ // glass enters (drops from above with bounce) after hook settles
+ const gin=stepS(t-1.4,11,0.55);const dy=t<1.4?1400:(1-gin)*-1400+ (t>25.2?eIn(P(t,25.2,25.7))*0:0);
+ // camera: gentle push during stir/done
+ const z=1+0.04*eIO(P(t,21.4,24.0));X.save();X.translate(GC,1250);X.scale(z,z);X.translate(-GC,-1250);
+ if(t>=1.4){drawGlassBack(t,dy);liquid(t,dy);ice(t,dy);drawGlassFront(t,dy);garnish(t,dy);spoon(t,dy);bottle(t,dy);pinch(t,dy)}
+ X.restore();
+ header(t);callout(t,dy);done(t,dy);likePill(t);
+ endcard(t);
+ // grain
+ X.globalAlpha=0.03;const r=Math.floor(t*FPS);X.drawImage(NOISE,-hash(r)*512,-hash(r+9)*512);X.globalAlpha=1}
+function mk(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+const NOISE=mk(W+512,H+512);{const c=NOISE.getContext('2d'),T=mk(512,512),t=T.getContext('2d'),id=t.createImageData(512,512);for(let i=0;i<id.data.length;i+=4){const v=hash(i*0.37)*255;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255}t.putImageData(id,0,0);c.fillStyle=c.createPattern(T,'repeat');c.fillRect(0,0,W+512,H+512)}
+window.ready=(async()=>{for(const f of [`400 100px ${ANTON}`,`900 100px ${DISP}`,`800 50px ${DISP}`,`700 30px ${MONO}`,`800 30px ${UI}`,`700 30px ${UI}`,`600 30px ${UI}`,`500 30px ${UI}`])await document.fonts.load(f);render(0);return true})();
+window.frame=(t,q)=>{render(t);return cv.toDataURL('image/jpeg',q||0.92)};
+</script></body></html>
