@@ -33,8 +33,8 @@ undan savol so'ralmasin, inputlar so'ralmasin — yetishmagan narsani o'zing sta
 | m01_showreel | 01_showreel.md | TAYYOR 2026-12-08, joylash 9-dek 16:20 |
 | m02_ui_morph | 02_ui_morph.md | TAYYOR 2026-12-09, joylash 10-dek 16:20 |
 | m03_keynote_launch | 03_keynote_launch.md | TAYYOR 2026-12-09, joylash 10-dek 21:40 |
-| m04_product_sting | 05_product_sting.md | TAYYOR 2026-12-10, joylash 11-dek 16:20 |
-| m05_cocktail | 07_cocktail_recipe.md | TAYYOR 2026-12-10, joylash 11-dek 21:40 |
+| m04_product_sting | 05_product_sting.md | TAYYOR 2026-12-10, joylash 11-dek 16:20 (post-task ruxsat kutmoqda) |
+| m05_cocktail | 07_cocktail_recipe.md | TAYYOR 2026-12-10, joylash 11-dek 21:40 (post-task ruxsat kutmoqda) |
 | m06_showreel_v2 | 01_showreel.md | KUTILMOQDA — m01 dan butunlay boshqa g'oya |
 | m07_claude_code_ad | 06_fast_ad.md | KUTILMOQDA — "Claude Code bilan montaj" reklamasi, oxiri AIPromptMotion logosi |
 | m08_minimal_promo | 09_minimal_promo.md | KUTILMOQDA (real kliplar = reels/ dagi mavjud videolar) |
