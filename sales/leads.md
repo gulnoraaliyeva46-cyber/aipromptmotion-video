@@ -26,7 +26,7 @@ Holatlar: YANGI → JAVOB_BERILDI → DIRECT_YUBORILDI (Begzodjon) → QIZIQDI �
 | diller_linza_uz | 2026-11 | JAVOB_BERILDI | shaxsiy Direct kerak (49k taklif) |
 | oib_171 | 2026-11 | JAVOB_BERILDI | shaxsiy Direct kerak (49k taklif) |
 | _asqarbe | 2026-11 | JAVOB_BERILDI | shaxsiy Direct kerak (49k taklif) |
-| javohir_ibodullayev_77 | 2026-11 | JAVOB_BERILDI (kommentga hali javob yo'q — Begzodjon yozishi kerak) | ISSIQ — 3 marta 'Kurs' yozgan (oxirgisi 8-dek, javobsiz edi) |
+| javohir_ibodullayev_77 | 2026-11 | JAVOB_BERILDI (kommentga 09-dek 11:09 UTC javob yozildi) | ISSIQ — 3 marta 'Kurs' yozgan; Direct 09-dek yuborilgan |
 | pubgstreeemerka | 2026-11 | JAVOB_BERILDI | shaxsiy Direct kerak (49k taklif) |
 | djuraev_pro | 2026-11 | JAVOB_BERILDI | shaxsiy Direct kerak (49k taklif) |
 | azizbekabbosov1 | 2026-11 | JAVOB_BERILDI | shaxsiy Direct kerak (49k taklif) |
@@ -47,6 +47,7 @@ Holatlar: YANGI → JAVOB_BERILDI → DIRECT_YUBORILDI (Begzodjon) → QIZIQDI �
 | iam_kkon | 2026-11 | JAVOB_BERILDI | shaxsiy Direct kerak (49k taklif) |
 | s_oktamovich | 2026-11 | JAVOB_BERILDI | shaxsiy Direct kerak (49k taklif) |
 | a009zb | 2026-11 | JAVOB_BERILDI | shaxsiy Direct kerak (49k taklif) |
+| one.person_o1 | 2026-12-09 | JAVOB_BERILDI (kommentga 09-dek javob + Direct'ga bepul dars) | 'Kurs' yozgan (media 18123487877095632) |
 
 
 ## Direct suhbatlar (2026-12-09 tunda tekshirildi, Mac brauzeri orqali)
