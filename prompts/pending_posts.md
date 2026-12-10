@@ -23,3 +23,36 @@ Buni 1 kunda özingiz qilasiz — 12 ta video dars, özbek tilida.
 Saqlab qöying yoki döstingizga yuboring.
 👉 Direct'ga «KURS» deb yozing.
 #aipromptmotion #motiondesign #claudecode #aimontaj #reelsuz
+
+## 3) AIPromptMotion Reels: Showreel v2 m06 (12-dek 16:20)
+run_once_at: 2026-12-12T16:20:00[Asia/Tashkent]
+video_url: https://gulnoraaliyeva46-cyber.github.io/aipromptmotion-video/reels/m06_showreel_v2.mp4
+caption:
+1 buyruq → 9 ta effekt 🎬
+Kinetik matn, morf, 3D orbita, glitç… Montajçimiz ta'tilda, lekin showreel tayyor 😹
+Buni 1 kunda özingiz qilasiz — 12 ta video dars, özbek tilida, noldan.
+Saqlab qöying yoki döstingizga yuboring.
+👉 Direct'ga «KURS» deb yozing.
+#aipromptmotion #motiondesign #claudecode #aimontaj #reelsuz
+
+## 4) AIPromptMotion Reels: Montaj suhbat m07 (12-dek 21:40)
+run_once_at: 2026-12-12T21:40:00[Asia/Tashkent]
+video_url: https://gulnoraaliyeva46-cyber.github.io/aipromptmotion-video/reels/m07_claude_code_ad.mp4
+caption:
+Montaj — endi suhbat 💬
+"9:16 qil", "subtitr qöş", "beat'ga kes", "30 tasiga ham". 4 ta gap — 30 ta video. Premiere esa ta'tilga çiqib ketdi 😹
+Buni 1 kunda özingiz qilasiz — özbekça yozasiz, AI montaj qiladi.
+Saqlab qöying yoki döstingizga yuboring.
+👉 Direct'ga «KURS» deb yozing.
+#aipromptmotion #motiondesign #claudecode #aimontaj #reelsuz
+
+## 5) AIPromptMotion Reels: Minimal promo m08 (13-dek 16:20)
+run_once_at: 2026-12-13T16:20:00[Asia/Tashkent]
+video_url: https://gulnoraaliyeva46-cyber.github.io/aipromptmotion-video/reels/m08_minimal_promo.mp4
+caption:
+30 ta video, 1 kunda, montajçisiz ⚡
+12 ta klipdan AI özi 3 ta eng zörini tanladi. Biz faqat "Boshlash"ni bosdik — u ham qiyin böldi 😹
+Buni 1 kunda özingiz qilasiz — 12 ta video dars, özbek tilida, noldan.
+Saqlab qöying yoki döstingizga yuboring.
+👉 Direct'ga «KURS» deb yozing.
+#aipromptmotion #motiondesign #claudecode #aimontaj #reelsuz

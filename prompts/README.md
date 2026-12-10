@@ -27,7 +27,7 @@ undan savol so'ralmasin, inputlar so'ralmasin — yetishmagan narsani o'zing sta
   params {video_url, share_to_feed: true, caption}. Xato bo'lsa qayta urinma.
 - Bo'sh vaqtlar (Toshkent): 08:40, 10:40, 12:50, 16:20, 19:10, 21:40, 22:30. Kuniga jami ≥5 post bo'lsin — avval list_triggers bilan o'sha kunni sana.
 
-## MUHIM (10-dek): scheduled run ichida create_trigger foydalanuvchi ruxsatisiz ishlamaydi. Post-tasklar tayyor matni `prompts/pending_posts.md` da — Begzodjon jonli suhbatda tasdiqlaganda yaratiladi. 10-dek: 5 post bor; 11-dek: 3 ta (m04/m05 ruxsat kutmoqda).
+## MUHIM (10-dek): scheduled run ichida create_trigger foydalanuvchi ruxsatisiz ishlamaydi. Post-tasklar tayyor matni `prompts/pending_posts.md` da — Begzodjon jonli suhbatda tasdiqlaganda yaratiladi. 10-dek: 5 post bor; 11-dek: 3 ta (m04/m05 ruxsat kutmoqda); 12-dek: 3 ta (m06/m07 ruxsat kutmoqda); 13-dek: 4 ta (m08 ruxsat kutmoqda). 11-dek 01:13 ishga tushishda ham create_trigger rad etildi.
 
 ## Navbat (QUEUE) — har kuni keyingi 2–3 tasini qil, holatini shu yerda yangila
 | id | prompt (library/) | holat |
@@ -37,9 +37,9 @@ undan savol so'ralmasin, inputlar so'ralmasin — yetishmagan narsani o'zing sta
 | m03_keynote_launch | 03_keynote_launch.md | TAYYOR 2026-12-09, joylash 10-dek 21:40 |
 | m04_product_sting | 05_product_sting.md | TAYYOR 2026-12-10, joylash 11-dek 16:20 (post-task ruxsat kutmoqda — pending_posts.md) |
 | m05_cocktail | 07_cocktail_recipe.md | TAYYOR 2026-12-10, joylash 11-dek 21:40 (post-task ruxsat kutmoqda — pending_posts.md) |
-| m06_showreel_v2 | 01_showreel.md | KUTILMOQDA — m01 dan butunlay boshqa g'oya |
-| m07_claude_code_ad | 06_fast_ad.md | KUTILMOQDA — "Claude Code bilan montaj" reklamasi, oxiri AIPromptMotion logosi |
-| m08_minimal_promo | 09_minimal_promo.md | KUTILMOQDA (real kliplar = reels/ dagi mavjud videolar) |
+| m06_showreel_v2 | 01_showreel.md | TAYYOR 2026-12-11, joylash 12-dek 16:20 (post-task ruxsat kutmoqda — pending_posts.md) |
+| m07_claude_code_ad | 06_fast_ad.md | TAYYOR 2026-12-11, joylash 12-dek 21:40 (post-task ruxsat kutmoqda — pending_posts.md) |
+| m08_minimal_promo | 09_minimal_promo.md | TAYYOR 2026-12-11, joylash 13-dek 16:20 (post-task ruxsat kutmoqda — pending_posts.md; kliplar: extract.sh) |
 | m09_landing_flyover | 04_landing_flyover.md | KUTILMOQDA (sahifa = github pages yoki o'zing yasagan AIPromptMotion landing) |
 | m10_distilbook | 08_distilbook_40s.md | KUTILMOQDA (avval WebSearch bilan Distilbook'ni o'rgan) |
 | m11_showreel_v3 | 01_showreel.md | KUTILMOQDA |
