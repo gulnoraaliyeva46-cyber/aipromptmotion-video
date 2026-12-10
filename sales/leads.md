@@ -48,6 +48,8 @@ Holatlar: YANGI → JAVOB_BERILDI → DIRECT_YUBORILDI (Begzodjon) → QIZIQDI �
 | s_oktamovich | 2026-11 | JAVOB_BERILDI | shaxsiy Direct kerak (49k taklif) |
 | a009zb | 2026-11 | JAVOB_BERILDI | shaxsiy Direct kerak (49k taklif) |
 | one.person_o1 | 2026-12-09 | JAVOB_BERILDI (kommentga 09-dek javob + Direct'ga bepul dars) | 'Kurs' yozgan (media 18123487877095632) |
+| mirsaid_kozimov04 | 2026-12-09 | YANGI | 'Tekin' yozgan (media 18044020268840589); kommentga hali javob yo'q |
+| ikromjon_abduganiyev | 2026-12-09 | JAVOB_BERILDI (kommentda 'Direct'ga yubordim' 09-dek 16:43 UTC) | 'Tekin' yozgan (media 18044020268840589); Direct'da 49k taklif kerak |
 
 
 ## Direct suhbatlar (2026-12-09 tunda tekshirildi, Mac brauzeri orqali)
