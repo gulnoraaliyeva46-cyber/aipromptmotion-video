@@ -54,6 +54,8 @@ Holatlar: YANGI → JAVOB_BERILDI → DIRECT_YUBORILDI (Begzodjon) → QIZIQDI �
 | hafizxonn | 2026-12-10 | YANGI | 'Kurs' yozgan (media 18230028547339579); kommentga hali javob yo'q |
 | _azizaslamov | 2026-12-11 | YANGI | 'Kurs' yozgan (media 17943720069463426); kommentga hali javob yo'q |
 | _d1lrab0_19 | 2026-12-11 | YANGI | 'kurs' yozgan (media 18020557808753357); kommentga hali javob yo'q |
+| lazizsaidov68 | 2026-12-11 | YANGI | 'Kurs' yozgan (media 18230028547339579); kommentga hali javob yo'q |
+| cloud_uchun | 2026-12-11 | YANGI | 'TEKIN' yozgan (media 18044020268840589); kommentga hali javob yo'q |
 
 
 ## Direct suhbatlar (2026-12-09 tunda tekshirildi, Mac brauzeri orqali)
