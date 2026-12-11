@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#0B0B0C}canvas{display:block}</style>
+</head><body><canvas id="c"></canvas>
+<script>
+// m10_distilbook — 36 s motion showreel about DistilBook (document → narrated explainer video), told as a "distillation":
+// PDF pile → pages → key ideas drip through a glass still → script → 25 styles → like/follow → 21 languages → 16:9↔9:16 → statement → CTA.
+// Facts used (toolradar.com/tools/distilbook, checked 2026-12-11): PDF/Word/notes/link in, script reviewed line by line,
+// a drawn visual per idea in 25 styles, narration in 21 languages, MP4 up to 1440p, 16:9 or 9:16. No third-party logo is drawn.
+const W=1080,H=1920,FPS=30,TAU=Math.PI*2;
+const cv=document.getElementById('c');cv.width=W;cv.height=H;const X=cv.getContext('2d');
+const CR='#F2EFEA',INK='#0B0B0C',GOLD='#C9B38A',DG='#8A7550',GREY='#8A8A8E',CH='#16161A',CH2='#1E1E22';
+const UI='Inter, sans-serif',DISP='"Inter Display", Inter, sans-serif',ANTON='Anton, sans-serif',MONO='"Anonymous Pro", monospace',SERIF='"Crimson Text", serif';
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,P=(t,a,b)=>clamp((t-a)/(b-a));
+const eOut=t=>1-Math.pow(1-t,3),eIn=t=>t*t*t,eIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,eExp=t=>t>=1?1:1-Math.pow(2,-10*t),sm=t=>t*t*(3-2*t);
+function spr(t,w=18,z=0.5){if(t<=0)return 0;const wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*t)*(Math.cos(wd*t)+(z*w/wd)*Math.sin(wd*t))}
+function hash(n){let x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function rr(x,y,w,h,r){X.beginPath();X.roundRect(x,y,w,h,Math.max(0,Math.min(r,w/2,h/2)))}
+function txt(s,x,y,font,col,align='center',ls='0px'){X.font=font;X.fillStyle=col;X.textAlign=align;X.letterSpacing=ls;X.fillText(s,x,y);X.letterSpacing='0px'}
+function pop(s,x,y,font,col,t0,t,sc0=0){const a=spr(t-t0,20,0.5);if(a<=0)return;X.save();X.translate(x,y);const k=lerp(sc0,1,clamp(a,0,1.25));X.scale(k,k);X.globalAlpha*=clamp(a*3);txt(s,0,0,font,col);X.restore()}
+
+// scene table [start,end]
+const S={hook:[0,2.2],pages:[2.2,6.2],script:[6.2,10.0],styles:[10.0,14.0],like:[14.0,16.4],lang:[16.4,20.6],fmt:[20.6,24.2],state:[24.2,29.0],end:[29.0,36.0]};
+const DUR=36.0;
+
+function bg(t){X.fillStyle=INK;X.fillRect(0,0,W,H);
+ const g=X.createRadialGradient(540,900,50,540,900,1100);g.addColorStop(0,'rgba(201,179,138,.07)');g.addColorStop(1,'rgba(0,0,0,0)');X.fillStyle=g;X.fillRect(0,0,W,H);
+ X.strokeStyle='rgba(242,239,234,.035)';X.lineWidth=2;const off=(t*24)%120;for(let y=-120;y<H+120;y+=120){X.beginPath();X.moveTo(0,y+off);X.lineTo(W,y+off);X.stroke()}}
+
+// a page sheet with fake text lines
+function sheet(x,y,w,h,rot,hl=-1,seed=0,alpha=1){X.save();X.globalAlpha*=alpha;X.translate(x,y);X.rotate(rot);X.shadowColor='rgba(0,0,0,.5)';X.shadowBlur=40;X.shadowOffsetY=20;
+ X.fillStyle=CR;rr(-w/2,-h/2,w,h,12);X.fill();X.shadowColor='transparent';
+ const n=Math.floor(h/34)-3;for(let i=0;i<n;i++){const lw=(0.55+hash(i+seed)*0.4)*(w-80);const yy=-h/2+60+i*34;
+  if(i===hl){X.fillStyle='rgba(201,179,138,.85)';rr(-w/2+34,yy-6,lw+12,26,6);X.fill()}
+  X.fillStyle=i===0?INK:'rgba(11,11,12,.28)';rr(-w/2+40,yy,i===0?lw*0.6:lw,i===0?18:12,6);X.fill()}
+ X.restore()}
+
+// ---------- HOOK 0–2.2: PDF pile slams, number punch ----------
+function hook(t){const sc=S.hook;if(t>=sc[1]+0.2)return;const o=1-eIn(P(t,sc[1]-0.2,sc[1]+0.2));X.save();X.globalAlpha=o;
+ // stack of pages falling in
+ for(let i=0;i<9;i++){const d=spr(t-i*0.035,22,0.6);const y=lerp(-500,1250-i*9,clamp(d,0,1.1));sheet(540+(hash(i)-0.5)*40,y,560,720,(hash(i+4)-0.5)*0.12,-1,i*7)}
+ // shake on impact
+ const imp=P(t,0.3,0.6);
+ txt('300 BET',540+(imp>0&&imp<1?(hash(t*99)-0.5)*16:0),1310,`400 150px ${ANTON}`,INK);
+ // headline
+ pop('300 BETLIK PDF',540,330,`400 130px ${ANTON}`,CR,0.15,t,1.6);
+ const a=eExp(P(t,0.55,0.8));X.save();X.globalAlpha*=a;X.fillStyle=GOLD;X.beginPath();X.moveTo(540,440);X.lineTo(505,395);X.lineTo(575,395);X.closePath();X.fill();X.restore();
+ pop('40 SONIYALIK VIDEO',540,560,`400 118px ${ANTON}`,GOLD,0.65,t,1.8);
+ const b=eExp(P(t,1.1,1.4));X.globalAlpha*=b;txt('(kitobni öqişga vaqt yöqmi? 😹)',540,650,`600 46px ${UI}`,'rgba(242,239,234,.7)');
+ X.restore()}
+
+// ---------- PAGES 2.2–6.2: pages fan out, highlights fly into a glass still, drops become ideas ----------
+function still(cx,cy,k,fill,t){X.save();X.translate(cx,cy);X.scale(k,k);
+ // funnel/flask outline
+ X.strokeStyle=CR;X.lineWidth=7;X.lineJoin='round';X.beginPath();X.moveTo(-260,-260);X.lineTo(260,-260);X.lineTo(40,0);X.lineTo(40,120);X.lineTo(-40,120);X.lineTo(-40,0);X.closePath();X.stroke();
+ // liquid inside funnel
+ X.save();X.beginPath();X.moveTo(-260,-260);X.lineTo(260,-260);X.lineTo(40,0);X.lineTo(40,120);X.lineTo(-40,120);X.lineTo(-40,0);X.closePath();X.clip();
+ const lvl=lerp(130,-200,fill);X.fillStyle='rgba(201,179,138,.85)';X.beginPath();X.moveTo(-300,300);for(let x=-300;x<=300;x+=15)X.lineTo(x,lvl+Math.sin(x*0.03+t*7)*8);X.lineTo(300,300);X.closePath();X.fill();X.restore();
+ X.restore()}
+function pages(t){const sc=S.pages;if(t<sc[0]-0.1||t>=sc[1]+0.25)return;const u=t-sc[0];const o=1-eIn(P(t,sc[1]-0.1,sc[1]+0.25));X.save();X.globalAlpha=o;
+ // fan of pages across the top
+ for(let i=0;i<5;i++){const a=spr(u-i*0.05,14,0.6);const x=lerp(540,140+i*200,clamp(a,0,1.1));const r=lerp(0,(i-2)*0.16,clamp(a,0,1.1));const hl=Math.floor(hash(i+2)*8)+2;
+  sheet(x,500+Math.abs(i-2)*40,250,330,r,P(u,0.4+i*0.08,0.5+i*0.08)>0?hl:-1,i*11)}
+ // highlighted phrases fly to the still
+ const words=['asosiy göya','muammo','yeçim','misol','xulosa'];
+ words.forEach((w,i)=>{const p=eIO(P(u,0.6+i*0.15,1.3+i*0.15));if(p<=0||p>=1)return;const x0=140+i*200,y0=520;const x=lerp(x0,540,p),y=lerp(y0,1020,p)-Math.sin(p*Math.PI)*160;
+  X.save();X.translate(x,y);X.scale(1-p*0.5,1-p*0.5);X.font=`800 40px ${UI}`;const ww=X.measureText(w).width;X.fillStyle=GOLD;rr(-ww/2-20,-36,ww+40,56,28);X.fill();txt(w,0,6,`800 40px ${UI}`,INK);X.restore()});
+ const k=spr(u-0.2,14,0.6);still(540,1160,clamp(k,0,1.1)*0.9,eOut(P(u,0.9,2.2)),t);
+ // drops falling out
+ for(let i=0;i<6;i++){const p=P(u,1.6+i*0.28,2.1+i*0.28);if(p<=0||p>=1)continue;X.fillStyle=GOLD;X.beginPath();X.arc(540,1280+eIn(p)*260,14,0,TAU);X.fill()}
+ // ideas collected as icon tiles
+ const ic=['💡','⚠️','🛠','📌','✅'];
+ ic.forEach((e,i)=>{const a=spr(u-(2.0+i*0.28),18,0.5);if(a<=0)return;const x=540+(i-2)*170;X.save();X.translate(x,1660);X.scale(clamp(a,0,1.2),clamp(a,0,1.2));X.fillStyle=CH2;rr(-70,-70,140,140,30);X.fill();X.strokeStyle='rgba(201,179,138,.5)';X.lineWidth=3;X.stroke();txt(e,0,22,`64px sans-serif`,CR);X.restore()});
+ const s=eExp(P(u,0.3,0.6));X.globalAlpha*=s;txt('1. Hujjatni taşlaysiz',540,200,`800 64px ${DISP}`,CR);txt('PDF · Word · eslatma · link',540,270,`600 40px ${MONO}`,GOLD);
+ X.restore()}
+
+// ---------- SCRIPT 6.2–10: narration script typed and ticked line by line ----------
+function script(t){const sc=S.script;if(t<sc[0]-0.1||t>=sc[1]+0.25)return;const u=t-sc[0];const o=1-eIn(P(t,sc[1]-0.1,sc[1]+0.25));
+ const inn=eOut(P(u,0,0.4));X.save();X.globalAlpha=o*inn;X.translate(0,(1-inn)*120);
+ txt('2. AI ssenariy yozadi',540,300,`800 64px ${DISP}`,CR);txt('siz har qatorini tekşirasiz',540,370,`600 40px ${UI}`,GREY);
+ rr(90,460,900,1060,40);X.fillStyle=CH;X.fill();X.strokeStyle='rgba(201,179,138,.35)';X.lineWidth=3;X.stroke();
+ [0,1,2].forEach(i=>{X.fillStyle=['#5a5a5e','#8A7550','#3a3a3e'][i];X.beginPath();X.arc(140+i*40,510,12,0,TAU);X.fill()});
+ txt('ssenariy.txt',540,520,`700 30px ${MONO}`,GREY);
+ const L=[['00:00','Hook','Kitob 300 bet. Vaqt — 0.'],['00:04','Muammo','Hamma öqişni xohlaydi…'],['00:11','Göya','…lekin mohiyati 5 ta fikr.'],['00:19','Misol','Har fikrga — öz rasmi.'],['00:30','Xulosa','Tamom. Kofe ham sovumadi ☕']];
+ L.forEach((l,i)=>{const t0=0.35+i*0.55;const p=P(u,t0,t0+0.45);if(p<=0)return;const y=640+i*165;
+  txt(l[0],140,y,`700 32px ${MONO}`,GOLD,'left');txt(l[1],300,y,`800 34px ${UI}`,CR,'left');
+  const s=l[2];const n=Math.floor(p*s.length);txt(s.slice(0,n)+(p<1?'▌':''),140,y+56,`500 40px ${UI}`,'rgba(242,239,234,.85)','left');
+  const ck=spr(u-(t0+0.5),20,0.45);if(ck>0){X.save();X.translate(920,y+12);X.scale(clamp(ck,0,1.3),clamp(ck,0,1.3));X.fillStyle=GOLD;X.beginPath();X.arc(0,0,30,0,TAU);X.fill();X.strokeStyle=INK;X.lineWidth=7;X.lineCap='round';X.beginPath();X.moveTo(-13,0);X.lineTo(-3,10);X.lineTo(14,-10);X.stroke();X.restore()}
+  X.fillStyle='rgba(242,239,234,.06)';X.fillRect(140,y+90,800,2)});
+ X.restore()}
+
+// ---------- STYLES 10–14: 25 tiles each a different drawing style, counter ----------
+function styleTile(i,x,y,s,t){X.save();X.translate(x,y);rr(-s/2,-s/2,s,s,18);X.fillStyle=[CR,CH2,'#E2DCD2',INK,GOLD][i%5];X.fill();X.clip();
+ const fg=[INK,CR,INK,GOLD,INK][i%5];X.strokeStyle=fg;X.fillStyle=fg;X.lineWidth=5;X.lineCap='round';const k=i%7;const w=Math.sin(t*3+i)*6;
+ if(k===0){X.beginPath();X.arc(0,0,s*0.25,0,TAU);X.stroke();X.beginPath();X.moveTo(-s*0.3,s*0.3);X.lineTo(s*0.3,-s*0.3+w);X.stroke()}
+ if(k===1){for(let j=0;j<4;j++){rr(-s*0.32+j*s*0.17,s*0.3-(j+1)*s*0.13-w,s*0.12,(j+1)*s*0.13+w,4);X.fill()}}
+ if(k===2){X.beginPath();for(let j=0;j<=20;j++){const xx=-s*0.35+j*s*0.035;X.lineTo(xx,Math.sin(j*0.6+t*4)*s*0.15)}X.stroke()}
+ if(k===3){X.beginPath();X.moveTo(-s*0.2,-s*0.25);X.lineTo(s*0.28,0);X.lineTo(-s*0.2,s*0.25);X.closePath();X.fill()}
+ if(k===4){for(let j=0;j<3;j++){X.beginPath();X.arc(0,0,s*(0.1+j*0.1)+w*0.5,0,TAU);X.stroke()}}
+ if(k===5){X.font=`400 ${s*0.42}px ${ANTON}`;X.textAlign='center';X.fillText('Aa',0,s*0.15)}
+ if(k===6){X.beginPath();X.moveTo(-s*0.3,s*0.2);X.quadraticCurveTo(0,-s*0.4+w,s*0.3,s*0.2);X.stroke();X.beginPath();X.arc(-s*0.3,s*0.2,8,0,TAU);X.arc(s*0.3,s*0.2,8,0,TAU);X.fill()}
+ X.restore()}
+function styles(t){const sc=S.styles;if(t<sc[0]-0.1||t>=sc[1]+0.25)return;const u=t-sc[0];const o=1-eIn(P(t,sc[1]-0.1,sc[1]+0.25));X.save();X.globalAlpha=o;
+ txt('3. Har göyaga — öz rasmi',540,280,`800 64px ${DISP}`,CR);
+ const s=160,g=22,ox=540-2*(s+g),oy=520;let shown=0;
+ for(let i=0;i<25;i++){const r=Math.floor(i/5),c=i%5;const d=(r+c)*0.06;const a=spr(u-0.2-d,16,0.55);if(a>0)shown++;
+  X.save();X.translate(ox+c*(s+g),oy+r*(s+g));const fl=Math.abs(Math.cos(clamp(a,0,1)*Math.PI/2+Math.PI/2));X.scale(clamp(a,0,1.15),clamp(a,0,1.15));styleTile(i,0,0,s,t);X.restore()}
+ // highlight sweep: one tile zooms
+ const z=eIO(P(u,2.3,2.8))*(1-eIO(P(u,3.4,3.8)));if(z>0){X.save();X.globalAlpha*=z;X.fillStyle='rgba(11,11,12,.6)';X.fillRect(0,400,W,1000);styleTile(12,540,900,lerp(160,560,z),t);X.restore()}
+ const n=Math.round(25*eOut(P(u,0.2,1.5)));txt(String(n),520,1640,`400 220px ${ANTON}`,GOLD,'right');txt('ta uslub',560,1600,`800 64px ${DISP}`,CR,'left');txt('doska, çiziq, motion…',560,1660,`600 40px ${UI}`,GREY,'left');
+ X.restore()}
+
+// ---------- LIKE 14–16.4 ----------
+function heart(x,y,s,col){X.save();X.translate(x,y);X.scale(s,s);X.fillStyle=col;X.beginPath();X.moveTo(0,120);X.bezierCurveTo(-230,-30,-130,-220,0,-100);X.bezierCurveTo(130,-220,230,-30,0,120);X.fill();X.restore()}
+function like(t){const sc=S.like;if(t<sc[0]||t>=sc[1]+0.2)return;const u=t-sc[0];const o=1-eIn(P(t,sc[1]-0.1,sc[1]+0.2));X.save();X.globalAlpha=o;
+ const k=spr(u,16,0.45);const hb=1+0.15*Math.max(0,Math.sin(u*14))*(1-P(u,0.5,1.4));heart(540,820,clamp(k,0,1.3)*hb*1.1,GOLD);
+ for(let i=0;i<14;i++){const ph=P(u,0.15+hash(i)*0.5,1.3+hash(i)*0.5);if(ph<=0||ph>=1)continue;X.save();X.globalAlpha*=1-ph;heart(540+(hash(i*3)-0.5)*800,820-eOut(ph)*650,0.22,i%2?CR:GOLD);X.restore()}
+ const a=eExp(P(u,0.2,0.5));X.save();X.globalAlpha*=a;X.translate(0,(1-a)*60);txt('Like bosing',540,1200,`400 150px ${ANTON}`,CR);txt('va obuna böling',540,1350,`400 112px ${ANTON}`,GOLD);X.restore();
+ const b=eExp(P(u,0.8,1.1));X.globalAlpha*=b;txt('(kitob ham, video ham — bitta obunada 😉)',540,1460,`500 42px ${UI}`,GREY);X.restore()}
+
+// ---------- LANG 16.4–20.6: 21 languages orbit a voice wave ----------
+function lang(t){const sc=S.lang;if(t<sc[0]-0.1||t>=sc[1]+0.25)return;const u=t-sc[0];const o=1-eIn(P(t,sc[1]-0.1,sc[1]+0.25));X.save();X.globalAlpha=o;
+ txt('4. Diktor ovozi',540,280,`800 64px ${DISP}`,CR);
+ // voice wave
+ const k=spr(u,12,0.6);X.save();X.translate(540,980);X.scale(clamp(k,0,1.1),clamp(k,0,1.1));
+ for(let i=0;i<31;i++){const x=(i-15)*24;const h=(30+Math.abs(Math.sin(i*0.7+u*9))*120*Math.exp(-Math.pow((i-15)/9,2)))*1;X.fillStyle=i%2?GOLD:CR;rr(x-7,-h,14,h*2,7);X.fill()}X.restore();
+ const words=['Hello','Hallo','Cześć','Szia','Hola','Bonjour','Ciao','Olá','Hej','Ahoj','Merhaba','Привет','你好','こんにちは','안녕','नमस्ते','Salut','Hei','Γεια','Dzień dobry','Moi'];
+ const items=words.map((w,i)=>{const a=u*0.9+i/words.length*TAU;const ring=i%3;const R=330+ring*90;return {w,x:Math.cos(a)*R,y:Math.sin(a)*R*0.62+(ring-1)*50,z:Math.sin(a),i}}).sort((a,b)=>a.z-b.z);
+ items.forEach(it=>{const ap=eExp(P(u,0.2+it.i*0.04,0.5+it.i*0.04));if(ap<=0)return;const s=lerp(0.6,1.15,(it.z+1)/2);X.save();X.globalAlpha*=ap*lerp(0.25,1,(it.z+1)/2);X.translate(540+it.x,980+it.y);X.scale(s,s);
+  if(it.z>0.6){X.font=`800 46px ${UI}`;const ww=X.measureText(it.w).width;X.fillStyle=GOLD;rr(-ww/2-22,-42,ww+44,60,30);X.fill();txt(it.w,0,2,`800 46px ${UI}`,INK)}else txt(it.w,0,0,`700 46px ${UI}`,CR);X.restore()});
+ const n=Math.round(21*eOut(P(u,0.3,1.8)));txt(String(n),520,1600,`400 220px ${ANTON}`,GOLD,'right');txt('ta tilda',560,1560,`800 64px ${DISP}`,CR,'left');txt('ovoz rasmga sinxron',560,1620,`600 40px ${UI}`,GREY,'left');
+ X.restore()}
+
+// ---------- FMT 20.6–24.2: frame morphs 16:9 ↔ 9:16, 1440p badge ----------
+function fmt(t){const sc=S.fmt;if(t<sc[0]-0.1||t>=sc[1]+0.25)return;const u=t-sc[0];const o=1-eIn(P(t,sc[1]-0.1,sc[1]+0.25));X.save();X.globalAlpha=o;
+ txt('5. Tayyor MP4',540,280,`800 64px ${DISP}`,CR);
+ const m=eIO(P(u,0.8,1.5))*(1-eIO(P(u,2.2,2.9)))+eIO(P(u,2.9,3.4));
+ const w=lerp(920,560,m),h=lerp(518,996,m);const k=spr(u,14,0.6);X.save();X.translate(540,1000);X.scale(clamp(k,0,1.1),clamp(k,0,1.1));
+ rr(-w/2,-h/2,w,h,28);X.fillStyle=CH2;X.fill();X.strokeStyle=GOLD;X.lineWidth=6;X.stroke();X.save();rr(-w/2,-h/2,w,h,28);X.clip();
+ // mini explainer playing inside: a drawn line chart being sketched + caption
+ X.strokeStyle=CR;X.lineWidth=8;X.lineCap='round';X.beginPath();const pr=(u*0.6)%1;for(let j=0;j<=40*pr;j++){const xx=-w*0.38+j/40*w*0.76;const yy=h*0.12-Math.pow(j/40,1.6)*h*0.35+Math.sin(j*0.8)*10;j?X.lineTo(xx,yy):X.moveTo(xx,yy)}X.stroke();
+ X.fillStyle=GOLD;X.beginPath();X.arc(-w*0.38+pr*w*0.76,h*0.12-Math.pow(pr,1.6)*h*0.35,14,0,TAU);X.fill();
+ rr(-w*0.4,h*0.3,w*0.8,64,32);X.fillStyle='rgba(11,11,12,.75)';X.fill();txt('…mohiyati 5 ta fikr.',0,h*0.3+44,`700 34px ${UI}`,CR);
+ X.restore();X.restore();
+ txt(m>0.5?'9:16':'16:9',540,1640,`400 140px ${ANTON}`,m>0.5?GOLD:CR);
+ const b=spr(u-1.0,16,0.5);X.save();X.translate(820,1400);X.rotate(-0.12);X.scale(clamp(b,0,1.2),clamp(b,0,1.2));X.fillStyle=GOLD;rr(-130,-50,260,100,50);X.fill();txt('1440p',0,18,`800 50px ${DISP}`,INK);X.restore();
+ X.restore()}
+
+// ---------- STATEMENT 24.2–29 ----------
+function state(t){const sc=S.state;if(t<sc[0]||t>=sc[1]+0.3)return;const u=t-sc[0];const o=1-eIn(P(t,sc[1]-0.1,sc[1]+0.3));X.save();X.globalAlpha=o;
+ // part A 0–2.2: Kitob → video (serif italic contrast)
+ const fa=1-eIn(P(u,2.0,2.4));if(fa>0){X.save();X.globalAlpha*=fa;
+  pop('Kitob',540,760,`italic 600 220px ${SERIF}`,CR,0.0,u,1.5);
+  const ar=eExp(P(u,0.35,0.6));X.strokeStyle=GOLD;X.lineWidth=12;X.lineCap='round';X.beginPath();X.moveTo(540,840);X.lineTo(540,840+ar*200);X.stroke();if(ar>0.9){X.fillStyle=GOLD;X.beginPath();X.moveTo(500,1030);X.lineTo(580,1030);X.lineTo(540,1080);X.closePath();X.fill()}
+  pop('VIDEO',540,1340,`400 260px ${ANTON}`,GOLD,0.6,u,2);
+  const s=eExp(P(u,1.0,1.3));X.globalAlpha*=s;txt('montajçisiz, kameramansiz, stressiz',540,1460,`600 44px ${UI}`,GREY);X.restore()}
+ // part B 2.2–4.8: sales turn
+ if(u>2.2){const ws=['Bunaqa','videoni','özingiz','yasaysiz'];ws.forEach((w,i)=>{const a=spr(u-2.3-i*0.1,20,0.5);X.save();X.translate(540,640+i*190);X.scale(clamp(a,0,1.2),clamp(a,0,1.2));txt(w,0,0,`400 ${i===2?210:170}px ${ANTON}`,i===2?GOLD:CR);X.restore()});
+  const b=eExp(P(u,2.9,3.2));X.globalAlpha*=b;txt('Claude Code + 12 ta video dars · özbek tilida',540,1460,`600 42px ${UI}`,'rgba(242,239,234,.8)');
+  txt('bu video ham şunday yasaldi ↑',540,1530,`600 38px ${MONO}`,GOLD)}
+ X.restore()}
+
+// ---------- HUD (chapter dots) ----------
+function hud(t){if(t<2.2||t>=24.2)return;const ch=[S.pages,S.script,S.styles,S.lang,S.fmt];let idx=-1;ch.forEach((c,i)=>{if(t>=c[0]&&t<c[1])idx=i});
+ const a=1-P(t,23.9,24.2);X.save();X.globalAlpha=a;for(let i=0;i<5;i++){const x=540+(i-2)*60;X.fillStyle=i===idx?GOLD:'rgba(242,239,234,.2)';X.beginPath();X.arc(x,130,i===idx?12:8,0,TAU);X.fill()}
+ txt('PDF → VIDEO',90,145,`700 32px ${MONO}`,'rgba(242,239,234,.5)','left');txt('@aipromptmotion',W-90,145,`600 30px ${UI}`,'rgba(242,239,234,.35)','right');X.restore()}
+
+// transition: gold page-turn wipe between chapters
+function wipe(t){[S.pages[0],S.script[0],S.styles[0],S.like[0],S.lang[0],S.fmt[0],S.state[0]].forEach(s=>{const p=P(t,s-0.18,s+0.2);if(p<=0||p>=1)return;
+ const e=eIO(p);X.save();X.translate(W,0);X.rotate(lerp(0.6,-0.2,e));X.fillStyle=GOLD;X.fillRect(-W*2.2*e,-400,180,H+800);X.fillStyle=CR;X.fillRect(-W*2.2*e+190,-400,24,H+800);X.restore()})}
+
+function endcard(t){const u=t-S.end[0];if(u<0)return;
+ const wp=eIO(P(u,0,0.45));X.fillStyle=INK;X.beginPath();X.arc(540,960,wp*2300,0,TAU);X.fill();if(wp<0.3)return;
+ const lx=540,ly=640;const dp=eIO(P(u,0.25,0.85));X.strokeStyle=CR;X.lineWidth=9;X.lineCap='round';X.beginPath();X.arc(lx,ly,150,-Math.PI/2,-Math.PI/2+TAU*dp);X.stroke();
+ const tp=spr(u-0.5,18,0.6);X.save();X.translate(lx+4,ly);X.scale(tp*0.636,tp*0.636);X.fillStyle=CR;X.beginPath();X.moveTo(-58,-108);X.lineTo(114,0);X.lineTo(-58,108);X.closePath();X.fill();X.restore();
+ [[-26,-88],[0,-101],[26,-88]].forEach(([yy,x0],i)=>{const p=eExp(P(u,0.7+i*0.06,1.1+i*0.06));if(p<=0)return;X.strokeStyle=GOLD;X.lineWidth=13;X.beginPath();X.moveTo(lx+x0-(1-p)*80,ly+yy);X.lineTo(lx-51-(1-p)*80,ly+yy);X.stroke()});
+ const chars=[];[['AIPrompt',CR],['Motion',GOLD]].forEach(([s,c])=>[...s].forEach(ch=>chars.push([ch,c])));X.font=`900 112px ${DISP}`;X.letterSpacing='-3px';
+ const ws=chars.map(([ch])=>X.measureText(ch).width);const tw=ws.reduce((a,b)=>a+b,0);let xx=(W-tw)/2;const by=960;X.save();X.beginPath();X.rect(0,by-120,W,150);X.clip();X.textAlign='left';
+ chars.forEach(([ch,c],i)=>{const p=eExp(P(u,0.65+i*0.025,1.1+i*0.025));X.fillStyle=c;X.fillText(ch,xx,by+(1-p)*150);xx+=ws[i]});X.restore();X.letterSpacing='0px';
+ const f=eExp(P(u,1.1,1.5));X.globalAlpha=f;txt('@aipromptmotion',W/2,1050+(1-f)*30,`800 50px ${DISP}`,GOLD);X.globalAlpha=1;
+ const k=spr(u-1.4,14,0.62);if(u>1.4){X.save();X.translate(540,1250);X.scale(clamp(k,0,1.2),clamp(k,0,1.2));X.fillStyle=GOLD;rr(-440,-82,880,164,82);X.fill();txt('Izohga «KURS» deb yozing',0,20,`800 60px ${DISP}`,INK);
+  const bb=Math.abs(Math.sin(u*6))*14;X.beginPath();X.moveTo(-24,110+bb);X.lineTo(24,110+bb);X.lineTo(0,140+bb);X.closePath();X.fill();X.restore()}
+ const g=eExp(P(u,1.8,2.3));X.globalAlpha=g;X.fillStyle='rgba(242,239,234,.08)';rr(110,1500+(1-g)*30,860,150,75);X.fill();txt('Saqlab qöying yoki',W/2,1564+(1-g)*30,`700 44px ${UI}`,CR);txt('döstingizga yuboring',W/2,1620+(1-g)*30,`700 44px ${UI}`,CR);X.globalAlpha=1}
+
+function render(t){X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.textBaseline='alphabetic';bg(t);
+ let punch=0;Object.values(S).forEach(c=>{const p=P(t,c[0],c[0]+0.3);if(p>0&&p<1)punch=Math.max(punch,(1-eOut(p))*0.05)});
+ X.save();X.translate(540,960);X.scale(1+punch,1+punch);X.translate(-540,-960);
+ hook(t);pages(t);script(t);styles(t);like(t);lang(t);fmt(t);state(t);X.restore();
+ hud(t);wipe(t);endcard(t);
+ X.globalAlpha=0.02;const r=Math.floor(t*FPS/3);X.drawImage(NOISE,-hash(r)*512,-hash(r+9)*512);X.globalAlpha=1}
+function mk(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+const NOISE=mk(W+512,H+512);{const c=NOISE.getContext('2d'),T=mk(512,512),tt=T.getContext('2d'),id=tt.createImageData(512,512);for(let i=0;i<id.data.length;i+=4){const v=hash(i*0.37)*255;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255}tt.putImageData(id,0,0);c.fillStyle=c.createPattern(T,'repeat');c.fillRect(0,0,W+512,H+512)}
+window.ready=(async()=>{for(const f of [`400 100px ${ANTON}`,`900 100px ${DISP}`,`800 50px ${DISP}`,`700 30px ${MONO}`,`800 30px ${UI}`,`700 30px ${UI}`,`600 30px ${UI}`,`500 30px ${UI}`,`italic 600 100px ${SERIF}`])await document.fonts.load(f);render(0);return true})();
+window.frame=(t,q)=>{render(t);return cv.toDataURL('image/jpeg',q||0.92)};
+</script></body></html>

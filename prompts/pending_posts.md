@@ -56,3 +56,25 @@ Buni 1 kunda özingiz qilasiz — 12 ta video dars, özbek tilida, noldan.
 Saqlab qöying yoki döstingizga yuboring.
 👉 Direct'ga «KURS» deb yozing.
 #aipromptmotion #motiondesign #claudecode #aimontaj #reelsuz
+
+## 6) AIPromptMotion Reels: Landing flyover m09 (14-dek 16:20)
+run_once_at: 2026-12-14T16:20:00[Asia/Tashkent]
+video_url: https://gulnoraaliyeva46-cyber.github.io/aipromptmotion-video/reels/m09_landing_flyover.mp4
+caption:
+Bu sayt ham, bu video ham — 1 buyruq 🤯
+Sayt yasadik, keyin uni 3D kinoga aylantirdik. Montajçimiz hali ham «men-çi?» deb söramoqda 😹
+Buni 1 kunda özingiz qilasiz — 12 ta video dars, özbek tilida, noldan.
+Saqlab qöying yoki döstingizga yuboring.
+👉 Direct'ga «KURS» deb yozing.
+#aipromptmotion #motiondesign #claudecode #aimontaj #reelsuz
+
+## 7) AIPromptMotion Reels: PDF to video m10 (14-dek 21:40)
+run_once_at: 2026-12-14T21:40:00[Asia/Tashkent]
+video_url: https://gulnoraaliyeva46-cyber.github.io/aipromptmotion-video/reels/m10_distilbook.mp4
+caption:
+300 betlik PDF → 40 soniyalik video 📚➡️🎬
+DistilBook hujjatdan diktorli explainer yasaydi: ssenariy, 25 ta uslub, 21 ta til. Kitobni öqimagan döstingizga yuboring 😹
+Bunaqa videoni özingiz ham yasaysiz — Claude Code + 12 ta video dars, özbek tilida.
+Saqlab qöying yoki döstingizga yuboring.
+👉 Direct'ga «KURS» deb yozing.
+#aipromptmotion #motiondesign #claudecode #aimontaj #reelsuz
