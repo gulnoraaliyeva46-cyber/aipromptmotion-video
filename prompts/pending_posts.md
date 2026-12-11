@@ -78,3 +78,25 @@ Bunaqa videoni özingiz ham yasaysiz — Claude Code + 12 ta video dars, özbek 
 Saqlab qöying yoki döstingizga yuboring.
 👉 Direct'ga «KURS» deb yozing.
 #aipromptmotion #motiondesign #claudecode #aimontaj #reelsuz
+
+## 8) AIPromptMotion Reels: Telefon kino m11 (15-dek 16:20)
+run_once_at: 2026-12-15T16:20:00[Asia/Tashkent]
+video_url: https://gulnoraaliyeva46-cyber.github.io/aipromptmotion-video/reels/m11_showreel_v3.mp4
+caption:
+Telefon videosi → kino. 6 qadam, 1 buyruq 🎬
+Stabilizatsiya, 2.39:1, oltin rang, speed-ramp, subtitr, plyonka. Telefonim hozir özini Holivud yulduzi deb öylayapti 😹
+Buni 1 kunda özingiz qilasiz — 12 ta video dars, özbek tilida, noldan.
+Saqlab qöying yoki döstingizga yuboring.
+👉 Direct'ga «KURS» deb yozing.
+#aipromptmotion #motiondesign #claudecode #aimontaj #reelsuz
+
+## 9) AIPromptMotion Reels: 5 uslub m12 (15-dek 21:40)
+run_once_at: 2026-12-15T21:40:00[Asia/Tashkent]
+video_url: https://gulnoraaliyeva46-cyber.github.io/aipromptmotion-video/reels/m12_fast_ad_styles.mp4
+caption:
+5 ta montaj uslubi — 1 buyruqda ⚡
+Pill subtitr, kino subtitr, oldin/keyin, kinetik matn, röyxat. Keyin — 30 ta video birdan. Montajçi «menga ham qoldiringlar» deb turibdi 😹
+Buni 1 kunda özingiz qilasiz — 12 ta video dars, özbek tilida, noldan.
+Saqlab qöying yoki döstingizga yuboring.
+👉 Direct'ga «KURS» deb yozing.
+#aipromptmotion #motiondesign #claudecode #aimontaj #reelsuz

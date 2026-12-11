@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#0B0B0C}canvas{display:block}</style>
+</head><body><canvas id="c"></canvas>
+<script>
+// m11_showreel_v3 — "Telefon videosi → kino, 6 qadamda".
+// One procedurally drawn phone clip (dull, shaky, grey) is upgraded live, step by step: stabilize → 2.39:1 → grade → speed-ramp → subtitles → light leak.
+// Sales arc: hook (telefon → kino) → 6 techniques the course teaches → before/after with a joke → "buni 1 kunda özingiz qilasiz" → CTA.
+const W=1080,H=1920,FPS=30;
+const cv=document.getElementById('c');cv.width=W;cv.height=H;const X=cv.getContext('2d');
+const CR='#F2EFEA',INK='#0B0B0C',GOLD='#C9B38A',GREY='#8A8A8E',CH='#16161A';
+const UI='Inter, sans-serif',DISP='"Inter Display", Inter, sans-serif',ANTON='Anton, sans-serif',MONO='"Anonymous Pro", monospace';
+const TAU=Math.PI*2;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));const lerp=(a,b,t)=>a+(b-a)*t;const P=(t,a,b)=>clamp((t-a)/(b-a));
+const eOut=t=>1-Math.pow(1-t,3),eIn=t=>t*t*t,eIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,eExp=t=>t>=1?1:1-Math.pow(2,-10*t);
+function spr(t,w=18,z=0.5){if(t<=0)return 0;const wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*t)*(Math.cos(wd*t)+(z*w/wd)*Math.sin(wd*t))}
+function hash(n){let x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function rr(x,y,w,h,r){X.beginPath();X.roundRect(x,y,w,h,Math.max(0,Math.min(r,w/2,h/2)))}
+function txt(s,x,y,font,col,align='center',ls='0px'){X.font=font;X.fillStyle=col;X.textAlign=align;X.letterSpacing=ls;X.fillText(s,x,y);X.letterSpacing='0px'}
+function hex(c){return [parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]}
+function mix(a,b,t){const A=hex(a),B=hex(b);return `rgb(${A.map((v,i)=>Math.round(lerp(v,B[i],t))).join(',')})`}
+
+// ---- timeline ----
+const S0=2.0,SD=2.2;                 // six steps: S0 + i*SD
+const ST=[['Stabilizatsiya','titroq qöl? endi yöq.'],['Kino kadr 2.39:1','qora çiziq = darrov kino'],['Rang','kulrang → oltin soat'],
+          ['Speed-ramp','sekin… va TEZ'],['Subtitr','bitta söz — bitta zarb'],['Light leak + grain','plyonka hidi']];
+const stepStart=i=>S0+i*SD;const BA=S0+6*SD;   // 15.2 before/after
+const STM=BA+2.4, ENDT=STM+1.6, DUR=ENDT+4.0;  // 17.6, 19.2, 23.2
+function curStep(t){return (t<S0||t>=BA)?-1:Math.floor((t-S0)/SD)}
+
+// ---- clip parameters as a function of time ----
+function prm(t){const k=i=>eIO(P(t,stepStart(i)+0.15,stepStart(i)+0.85));
+ return {stab:k(0),box:t<BA?k(1):1,grade:k(2),sub:t>=stepStart(4)&&t<BA,leak:k(5)}}
+// speed ramp: clip time integral
+function speed(t){const s=stepStart(3);if(t<s)return 1;const u=t-s;if(u<0.5)return lerp(1,0.2,eIO(u/0.5));if(u<1.1)return 0.2;if(u<1.4)return lerp(0.2,3.2,eIn((u-1.1)/0.3));if(u<1.9)return lerp(3.2,1,eOut((u-1.4)/0.5));return 1}
+const CT=[];{let c=0;for(let i=0;i<=Math.ceil(DUR*120);i++){CT.push(c);c+=speed(i/120)/120}}
+const clipT=t=>CT[clamp(Math.round(t*120),0,CT.length-1)];
+
+// ---- the "phone clip": evening street, drawn in clip space 1080x1920 ----
+const HOR=1000;
+const BL=[];for(let L=0;L<3;L++){let x=-200;const arr=[];while(x<W+400){const w=90+hash(x*0.37+L*9)*160;const h=(L===0?200:L===1?260:310)*(0.55+hash(x*1.3+L)*0.6);arr.push([x,w,h]);x+=w+(L===0?6:12)}BL.push(arr)}
+function clipScene(t,g,ct){
+ const cam=ct*14; // slow pan
+ // sky
+ const sk=X.createLinearGradient(0,0,0,HOR+40);
+ sk.addColorStop(0,mix('#5f6470','#0d0b09',g));sk.addColorStop(0.6,mix('#8a8d92','#4a3418',g));sk.addColorStop(1,mix('#b2b0a8','#e0b878',g));
+ X.fillStyle=sk;X.fillRect(-200,-200,W+400,HOR+240);
+ // sun + glow
+ const sx=600-cam*0.1,sy=HOR-250;const gl=X.createRadialGradient(sx,sy,10,sx,sy,520);
+ gl.addColorStop(0,g>0?`rgba(255,226,170,${0.15+0.55*g})`:'rgba(230,230,225,.15)');gl.addColorStop(1,'rgba(0,0,0,0)');X.fillStyle=gl;X.fillRect(sx-520,sy-520,1040,1040);
+ X.fillStyle=mix('#d7d6d0','#fff1d6',g);X.beginPath();X.arc(sx,sy,92,0,TAU);X.fill();
+ // buildings (3 parallax layers)
+ for(let L=2;L>=0;L--){const par=[0.25,0.5,1][2-L]*[1,1,1][L];const off=-cam*[1,0.55,0.3][L];
+  const col=[mix('#3c3f45','#060606',g),mix('#55585e','#120f0b',g),mix('#6c6f74','#241c12',g)][L];
+  BL[L].forEach(([x,w,h],j)=>{const bx=((x+off)%(W+600)+W+600)%(W+600)-300;X.fillStyle=col;X.fillRect(bx,HOR-h,w,h+2);
+   if(L<2){const wc=g>0.02?`rgba(232,200,140,${0.25+0.6*g})`:'rgba(190,190,180,.25)';X.fillStyle=wc;
+    for(let yy=HOR-h+24;yy<HOR-20;yy+=34)for(let xx=bx+14;xx<bx+w-18;xx+=28){if(hash(xx*0.11+yy*0.7+j)>0.55)X.fillRect(xx,yy,12,16)}}})}
+ // road
+ const rd=X.createLinearGradient(0,HOR,0,H);rd.addColorStop(0,mix('#4a4b4e','#0d0c0a',g));rd.addColorStop(1,mix('#2c2d30','#040404',g));X.fillStyle=rd;X.fillRect(-200,HOR,W+400,H-HOR+200);
+ X.strokeStyle=mix('#7a7b7d','#4a3d27',g);X.lineWidth=3;for(let i=-6;i<=6;i++){X.beginPath();X.moveTo(540+i*40,HOR);X.lineTo(540+i*420,H+200);X.stroke()}
+ // dashed centre line flowing toward camera
+ X.fillStyle=mix('#a5a39b','#C9B38A',g);for(let k=0;k<8;k++){const z=((k/8)+ct*0.35)%1;const y=HOR+Math.pow(z,2.2)*(H-HOR+300);const w=4+z*26,h=10+z*120;X.fillRect(540-w/2,y,w,h)}
+ // cars: head/tail light pairs, trails grow with speed
+ const sp=speed(t);
+ for(let c=0;c<5;c++){const dir=c%2?1:-1;const z=((hash(c*7.7)+ct*(0.18+hash(c)*0.1))%1);const y=HOR+Math.pow(z,1.8)*(H-HOR-80);const sc=0.2+z*1.6;
+  const x=540+dir*(80+z*420);const trail=(10+sp*sp*60)*sc;const lc=dir>0?[255,90,60]:[255,240,210];const a=g>0?0.9:0.5;
+  [-1,1].forEach(s=>{const gx=x+s*36*sc;const gr=X.createLinearGradient(gx,y-trail,gx,y);gr.addColorStop(0,`rgba(${lc},0)`);gr.addColorStop(1,`rgba(${lc},${a})`);X.fillStyle=gr;X.fillRect(gx-6*sc,y-trail,12*sc,trail);
+   X.fillStyle=`rgba(${lc},${a})`;X.beginPath();X.arc(gx,y,8*sc,0,TAU);X.fill()})}
+ // walking figure silhouette on sidewalk
+ const fx=((ct*70)%1400)-160,fy=HOR+210;const st=Math.sin(ct*7);X.save();X.translate(fx,fy);X.strokeStyle=mix('#25262a','#000000',g);X.fillStyle=X.strokeStyle;X.lineWidth=16;X.lineCap='round';
+ X.beginPath();X.arc(0,-190,24,0,TAU);X.fill();X.beginPath();X.moveTo(0,-160);X.lineTo(0,-70);X.moveTo(0,-70);X.lineTo(st*30,0);X.moveTo(0,-70);X.lineTo(-st*30,0);X.moveTo(0,-140);X.lineTo(st*-26,-90);X.moveTo(0,-140);X.lineTo(st*26,-92);X.stroke();X.restore();
+ // dull phone look: flat grey veil
+ if(g<1){X.fillStyle=`rgba(150,150,150,${0.18*(1-g)})`;X.fillRect(-200,-200,W+400,H+400)}
+}
+// draw the clip into rect (x,y,w,h) with a given parameter set; handles shake/zoom/grain/vignette
+function drawClip(t,p,x,y,w,h,radius=0){
+ const ct=clipT(t);const sh=(1-p.stab)*1;
+ const jx=(Math.sin(t*23.1)*14+Math.sin(t*41.7)*9)*sh,jy=(Math.sin(t*19.3)*12+Math.sin(t*37.9)*8)*sh,jr=Math.sin(t*13.7)*0.012*sh;
+ X.save();rr(x,y,w,h,radius);X.clip();
+ X.translate(x+w/2,y+h/2);const s=Math.max(w/W,h/H)*(1.04+0.06*p.stab);X.scale(s,s);X.rotate(jr);X.translate(-W/2+jx,-H/2+jy+130*(p.box||0));
+ clipScene(t,p.grade,ct);X.restore();
+ // vignette when graded
+ if(p.grade>0){X.save();rr(x,y,w,h,radius);X.clip();const v=X.createRadialGradient(x+w/2,y+h/2,Math.min(w,h)*0.25,x+w/2,y+h/2,Math.max(w,h)*0.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,`rgba(0,0,0,${0.6*p.grade})`);X.fillStyle=v;X.fillRect(x,y,w,h);X.restore()}
+}
+// letterbox band geometry: full frame → centered 1080x452
+function band(p){const bh=lerp(H,452,p.box);return [0,960-bh/2,W,bh]}
+
+// ---- layers ----
+function bg(t){X.fillStyle=INK;X.fillRect(0,0,W,H)}
+
+function hook(t){if(t>=S0+0.4)return;
+ // phone frame grows to full screen during S0-0.2..S0+0.4
+ const g=eIO(P(t,S0-0.25,S0+0.35));
+ const pw=lerp(600,W,g),ph=lerp(1067,H,g),px=(W-pw)/2,py=lerp(650,0,g);
+ drawClip(t,{stab:0,grade:0,box:0},px,py,pw,ph,lerp(56,0,g));
+ X.strokeStyle=`rgba(242,239,234,${0.5*(1-g)})`;X.lineWidth=6;rr(px,py,pw,ph,lerp(56,0,g));X.stroke();
+ if(g<0.5){X.fillStyle=`rgba(11,11,12,${1-g*2})`;rr(W/2-90,py+22,180,34,17);X.fill();
+  // REC dot + "telefon.mp4"
+  const blink=Math.floor(t*3)%2;X.globalAlpha=1-g*2;X.fillStyle=blink?'#ff4a3d':'#7a2a24';X.beginPath();X.arc(px+50,py+100,12,0,TAU);X.fill();txt('telefon.mp4 · 0 ta effekt',px+74,py+110,`700 28px ${MONO}`,CR,'left');X.globalAlpha=1}
+ // headline
+ const o=1-eIn(P(t,S0-0.35,S0));X.save();X.globalAlpha=o;
+ const a=spr(t-0.05,20,0.5);X.save();X.translate(540,250);X.scale(clamp(a,0,1.3),clamp(a,0,1.3));txt('TELEFON VIDEO',0,0,`400 150px ${ANTON}`,CR);X.restore();
+ const k=eExp(P(t,0.45,0.7));if(k>0){X.fillStyle=GOLD;X.fillRect(540-430,200,860*k,16)}
+ const b=spr(t-0.6,22,0.45);X.save();X.translate(540,470);X.scale(clamp(b,0,1.3),clamp(b,0,1.3));txt('→ KINO',0,0,`400 200px ${ANTON}`,GOLD);X.restore();
+ const c=eExp(P(t,0.95,1.25));X.globalAlpha=o*c;txt('6 qadam · 1 buyruq',540,560,`700 50px ${UI}`,CR);
+ X.restore()}
+
+function hud(t){const i=curStep(t);if(i<0)return;const p=prm(t);
+ // top scrim
+ const sc=X.createLinearGradient(0,0,0,420);sc.addColorStop(0,'rgba(11,11,12,.85)');sc.addColorStop(1,'rgba(11,11,12,0)');X.fillStyle=sc;X.fillRect(0,0,W,420);
+ const segW=(W-160-5*14)/6;for(let k=0;k<6;k++){const x=80+k*(segW+14);X.fillStyle='rgba(242,239,234,.18)';rr(x,110,segW,8,4);X.fill();const f=P(t,stepStart(k),stepStart(k)+SD);if(f>0){X.fillStyle=GOLD;rr(x,110,segW*f,8,4);X.fill()}}
+ txt('@aipromptmotion',W-80,180,`600 30px ${UI}`,'rgba(242,239,234,.45)','right');
+ const u=t-stepStart(i);const a=eExp(P(u,0,0.35));
+ // big step number + name (above the band once letterboxed)
+ const top=lerp(250,560,p.box);
+ X.save();X.globalAlpha=a*(1-eIn(P(u,SD-0.18,SD)));X.translate(0,(1-a)*40);
+ const nf=`400 ${lerp(120,170,p.box)}px ${ANTON}`;X.font=nf;const nx=80+X.measureText(String(i+1).padStart(2,'0')).width+28;
+ txt(String(i+1).padStart(2,'0'),80,top,nf,GOLD,'left');
+ txt(ST[i][0],nx,top-lerp(50,70,p.box),`800 ${lerp(52,62,p.box)}px ${DISP}`,CR,'left');
+ txt(ST[i][1],nx,top,`600 ${lerp(36,40,p.box)}px ${UI}`,'rgba(242,239,234,.65)','left');
+ X.restore()}
+
+// per-step overlays drawn on top of the clip
+function overlays(t){const i=curStep(t);if(i<0)return;const u=t-stepStart(i);const p=prm(t);const [bx,by,bw,bh]=band(p);
+ if(i===0){// tracking brackets locking on
+  const lk=eOut(P(u,0.1,0.8));const cx=540,cy=1060,s=lerp(380,200,lk)+Math.sin(u*30)*(1-lk)*20;X.strokeStyle=lk>0.95?GOLD:CR;X.lineWidth=6;
+  [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([dx,dy])=>{X.beginPath();X.moveTo(cx+dx*s,cy+dy*s-dy*60);X.lineTo(cx+dx*s,cy+dy*s);X.lineTo(cx+dx*s-dx*60,cy+dy*s);X.stroke()});
+  X.globalAlpha=eExp(P(u,0.8,1.0));X.fillStyle=GOLD;rr(cx-150,cy+s+40,300,64,32);X.fill();txt('LOCK ✓',cx,cy+s+84,`800 34px ${DISP}`,INK);X.globalAlpha=1;
+  // shake meter
+  const m=1-p.stab;X.fillStyle='rgba(11,11,12,.6)';rr(80,1640,920,110,24);X.fill();txt('titroq',120,1708,`700 34px ${UI}`,CR,'left');
+  for(let k=0;k<24;k++){const hgt=(10+Math.abs(Math.sin(t*20+k*1.7))*60*m+4);X.fillStyle=k/24<m?GOLD:'rgba(242,239,234,.25)';X.fillRect(300+k*27,1695-hgt/2,16,hgt)}}
+ if(i===1){// aspect ratio readout
+  const r=lerp(0.5625,2.39,p.box);X.globalAlpha=eExp(P(u,0.1,0.4));txt(r.toFixed(2)+' : 1',540,by+bh+150,`400 110px ${ANTON}`,CR);
+  txt('Holivud formati. Bepul.',540,by+bh+230,`600 40px ${UI}`,'rgba(242,239,234,.6)');X.globalAlpha=1}
+ if(i===2){// grade: before/after split line inside band
+  const sx=lerp(-20,W+20,eIO(P(u,0.15,0.85)));
+  X.save();X.beginPath();X.rect(sx,by,W,bh);X.clip();drawClip(t,{...p,grade:0},bx,by,bw,bh);X.restore();
+  X.fillStyle=CR;X.fillRect(sx-3,by,6,bh);
+  // colour wheels
+  const wy=by+bh+190;[['LIFT',-1],['GAMMA',0],['GAIN',1]].forEach(([n,k],j)=>{const cx=540+k*300;X.strokeStyle='rgba(242,239,234,.3)';X.lineWidth=4;X.beginPath();X.arc(cx,wy,90,0,TAU);X.stroke();
+   const ang=-1.2+j*0.9+eIO(P(u,0.2,1.0))*1.1;const d=eIO(P(u,0.2,1.0))*55;X.fillStyle=GOLD;X.beginPath();X.arc(cx+Math.cos(ang)*d,wy+Math.sin(ang)*d,14,0,TAU);X.fill();txt(n,cx,wy+140,`700 30px ${MONO}`,'rgba(242,239,234,.6)')})}
+ if(i===3){// speed gauge
+  const v=speed(t);const cx=540,cy=by+bh+260;X.strokeStyle='rgba(242,239,234,.2)';X.lineWidth=22;X.lineCap='round';X.beginPath();X.arc(cx,cy,170,Math.PI*0.8,Math.PI*2.2);X.stroke();
+  X.strokeStyle=GOLD;X.beginPath();X.arc(cx,cy,170,Math.PI*0.8,Math.PI*0.8+Math.PI*1.4*clamp(v/3.2));X.stroke();
+  txt(v.toFixed(1)+'x',cx,cy+30,`400 120px ${ANTON}`,CR);txt(v<0.6?'slow-mo':v>1.5?'ZARB!':'normal',cx,cy+110,`700 36px ${UI}`,'rgba(242,239,234,.65)')}
+ if(i===4){// kinetic subtitles, one word per beat, under the band
+  const words=['bu','mening','köçam 😎'];const wi=Math.min(2,Math.floor(u/0.62));const wu=u-wi*0.62;const a=spr(wu,22,0.45);
+  X.save();X.translate(540,by+bh-70);X.scale(clamp(a,0,1.25),clamp(a,0,1.25));X.font=`900 84px ${DISP}`;const tw=X.measureText(words[wi]).width;
+  X.fillStyle=wi===2?GOLD:CR;rr(-tw/2-36,-76,tw+72,108,54);X.fill();txt(words[wi],0,0,`900 84px ${DISP}`,INK);X.restore();
+  X.globalAlpha=eExp(P(u,0.1,0.4));txt('avto-subtitr · özbekça · beat\'ga',540,by+bh+150,`600 40px ${UI}`,'rgba(242,239,234,.6)');X.globalAlpha=1}
+ if(i===5){// title card on the band
+  const a=eExp(P(u,0.5,1.1));X.globalAlpha=a;txt('T O Ş K E N T',540,by+bh/2+10,`300 70px ${DISP}`,CR);txt('19:40 · kuz',540,by+bh/2+70,`500 34px ${UI}`,'rgba(242,239,234,.75)');X.globalAlpha=1}
+ // mid CTA chip (steps 3–4)
+ if(t>stepStart(3)+0.3&&t<stepStart(4)+1.6){const q=spr(t-stepStart(3)-0.3,16,0.6)*(1-eIn(P(t,stepStart(4)+1.3,stepStart(4)+1.6)));X.save();X.translate(540,1760);X.scale(clamp(q,0,1.2),clamp(q,0,1.2));
+  X.fillStyle=CR;rr(-330,-56,660,112,56);X.fill();txt('Like bosing va obuna böling',0,14,`800 42px ${DISP}`,INK);X.restore()}
+}
+// light leak + grain (grows with p.leak)
+function leak(t,p,bx,by,bw,bh){if(p.leak<=0)return;X.save();X.beginPath();X.rect(bx,by,bw,bh);X.clip();X.globalCompositeOperation='lighter';
+ for(let k=0;k<3;k++){const x=bx+bw*(0.2+0.6*((Math.sin(t*0.9+k*2.1)+1)/2)),y=by+bh*(0.3+0.4*Math.sin(t*1.3+k));const r=300+k*120;const gr=X.createRadialGradient(x,y,0,x,y,r);
+  gr.addColorStop(0,`rgba(255,${170+k*20},90,${0.35*p.leak})`);gr.addColorStop(1,'rgba(0,0,0,0)');X.fillStyle=gr;X.fillRect(x-r,y-r,2*r,2*r)}
+ X.globalCompositeOperation='source-over';X.globalAlpha=0.09*p.leak;const r=Math.floor(t*FPS/2);X.drawImage(NOISE,-hash(r)*512,-hash(r+9)*512);
+ // dust specks
+ X.globalAlpha=0.5*p.leak;X.fillStyle=CR;for(let k=0;k<6;k++){X.fillRect(bx+hash(r*3+k)*bw,by+hash(r*5+k)*bh,2+hash(k+r)*4,2+hash(k*2+r)*3)}X.restore()}
+
+function mainClip(t){if(t<S0||t>=BA)return;
+ const p=prm(t);const [bx,by,bw,bh]=band(p);drawClip(t,p,bx,by,bw,bh);leak(t,p,bx,by,bw,bh);
+ if(p.box>0){X.strokeStyle=`rgba(201,179,138,${0.5*p.box})`;X.lineWidth=2;X.strokeRect(bx-1,by,bw+2,bh)}}
+
+// before / after
+function beforeAfter(t){const u=t-BA;if(u<0||t>=STM+0.2)return;const full={stab:1,grade:1,box:1,leak:1};const dull={stab:0,grade:0,box:0,leak:0};
+ const sx=540+Math.sin(u*2.4)*300*eOut(P(u,0,0.5));
+ X.save();X.beginPath();X.rect(0,0,sx,H);X.clip();drawClip(t,dull,0,0,W,H);X.restore();
+ X.save();X.beginPath();X.rect(sx,0,W-sx,H);X.clip();const f0={...full,box:0};drawClip(t,f0,0,0,W,H);leak(t,f0,0,0,W,H);X.restore();
+ X.fillStyle=CR;X.fillRect(sx-4,0,8,H);X.beginPath();X.arc(sx,960,46,0,TAU);X.fill();X.fillStyle=INK;X.beginPath();X.moveTo(sx-26,960);X.lineTo(sx-8,946);X.lineTo(sx-8,974);X.fill();X.beginPath();X.moveTo(sx+26,960);X.lineTo(sx+8,946);X.lineTo(sx+8,974);X.fill();
+ X.fillStyle='rgba(11,11,12,.75)';rr(60,300,240,80,40);X.fill();txt('OLDIN',180,355,`800 40px ${DISP}`,CR);
+ X.fillStyle=GOLD;rr(W-300,300,240,80,40);X.fill();txt('KEYIN',W-180,355,`800 40px ${DISP}`,INK);
+ const q=eExp(P(u,0.5,0.9));X.globalAlpha=q;X.fillStyle='rgba(11,11,12,.85)';rr(70,1440+(1-q)*40,940,230,40);X.fill();
+ txt('Telefon:',540,1515+(1-q)*40,`600 40px ${UI}`,'rgba(242,239,234,.6)');txt('«men şunaqa çiroylimidim?!» 😳',540,1600+(1-q)*40,`800 52px ${DISP}`,CR);X.globalAlpha=1;
+ const o=eIn(P(t,STM-0.2,STM+0.2));if(o>0){X.fillStyle=`rgba(11,11,12,${o})`;X.fillRect(0,0,W,H)}}
+
+function statement(t){const u=t-STM;if(u<0||t>=ENDT+0.3)return;const ws=['Buni','1 kunda','özingiz','qilasiz'];
+ ws.forEach((w,i)=>{const a=spr(u-i*0.1,20,0.5);const y=700+i*190;X.save();X.translate(540,y);X.scale(clamp(a,0,1.2),clamp(a,0,1.2));txt(w,0,0,`400 ${i===1?210:170}px ${ANTON}`,i===1?GOLD:CR);X.restore()});
+ const b=eExp(P(u,0.6,0.9));X.globalAlpha=b;txt('12 ta video dars · özbek tilida · noldan',540,1520,`600 44px ${UI}`,'rgba(242,239,234,.75)');X.globalAlpha=1}
+
+function endcard(t){const u=t-ENDT;if(u<0)return;
+ const wp=eIO(P(u,0,0.45));X.fillStyle=INK;X.beginPath();X.arc(540,960,wp*2300,0,TAU);X.fill();if(wp<0.3)return;
+ const lx=540,ly=640;const dp=eIO(P(u,0.25,0.85));X.strokeStyle=CR;X.lineWidth=9;X.lineCap='round';X.beginPath();X.arc(lx,ly,150,-Math.PI/2,-Math.PI/2+TAU*dp);X.stroke();
+ const tp=spr(u-0.5,18,0.6);X.save();X.translate(lx+4,ly);X.scale(tp*0.636,tp*0.636);X.fillStyle=CR;X.beginPath();X.moveTo(-58,-108);X.lineTo(114,0);X.lineTo(-58,108);X.closePath();X.fill();X.restore();
+ [[-26,-88],[0,-101],[26,-88]].forEach(([yy,x0],i)=>{const p=eExp(P(u,0.7+i*0.06,1.1+i*0.06));if(p<=0)return;X.strokeStyle=GOLD;X.lineWidth=13;X.beginPath();X.moveTo(lx+x0-(1-p)*80,ly+yy);X.lineTo(lx-51-(1-p)*80,ly+yy);X.stroke()});
+ const chars=[];[['AIPrompt',CR],['Motion',GOLD]].forEach(([s,c])=>[...s].forEach(ch=>chars.push([ch,c])));X.font=`900 112px ${DISP}`;X.letterSpacing='-3px';
+ const ws=chars.map(([ch])=>X.measureText(ch).width);const tw=ws.reduce((a,b)=>a+b,0);let xx=(W-tw)/2;const by=960;X.save();X.beginPath();X.rect(0,by-120,W,150);X.clip();X.textAlign='left';
+ chars.forEach(([ch,c],i)=>{const p=eExp(P(u,0.65+i*0.025,1.1+i*0.025));X.fillStyle=c;X.fillText(ch,xx,by+(1-p)*150);xx+=ws[i]});X.restore();X.letterSpacing='0px';
+ const f=eExp(P(u,1.1,1.5));X.globalAlpha=f;txt('@aipromptmotion',W/2,1050+(1-f)*30,`800 50px ${DISP}`,GOLD);X.globalAlpha=1;
+ const k=spr(u-1.4,14,0.62);if(u>1.4){X.save();X.translate(540,1250);X.scale(clamp(k,0,1.2),clamp(k,0,1.2));X.fillStyle=GOLD;rr(-440,-82,880,164,82);X.fill();txt('Izohga «KURS» deb yozing',0,20,`800 60px ${DISP}`,INK);
+  const bb=Math.abs(Math.sin(u*6))*14;X.beginPath();X.moveTo(-24,110+bb);X.lineTo(24,110+bb);X.lineTo(0,140+bb);X.closePath();X.fill();X.restore()}
+ const g=eExp(P(u,1.8,2.3));X.globalAlpha=g;X.fillStyle='rgba(242,239,234,.08)';rr(110,1500+(1-g)*30,860,150,75);X.fill();txt('Saqlab qöying yoki',W/2,1564+(1-g)*30,`700 44px ${UI}`,CR);txt('döstingizga yuboring',W/2,1620+(1-g)*30,`700 44px ${UI}`,CR);X.globalAlpha=1}
+
+// flash on each step start
+function flash(t){for(let i=1;i<6;i++){const p=P(t,stepStart(i),stepStart(i)+0.18);if(p>0&&p<1){X.fillStyle=`rgba(242,239,234,${0.35*(1-p)})`;X.fillRect(0,0,W,H)}}}
+
+function render(t){X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.globalCompositeOperation='source-over';X.textBaseline='alphabetic';
+ bg(t);
+ let punch=0;for(let i=0;i<6;i++){const p=P(t,stepStart(i),stepStart(i)+0.25);if(p>0&&p<1)punch=Math.max(punch,(1-eOut(p))*0.05)}
+ X.save();X.translate(540,960);X.scale(1+punch,1+punch);X.translate(-540,-960);
+ if(t<S0+0.35)hook(t);else mainClip(t);
+ overlays(t);beforeAfter(t);statement(t);
+ X.restore();
+ hud(t);flash(t);endcard(t);
+ X.globalAlpha=0.02;const r=Math.floor(t*FPS/4);X.drawImage(NOISE,-hash(r)*512,-hash(r+9)*512);X.globalAlpha=1}
+function mk(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+const NOISE=mk(W+512,H+512);{const c=NOISE.getContext('2d'),T=mk(512,512),t=T.getContext('2d'),id=t.createImageData(512,512);for(let i=0;i<id.data.length;i+=4){const v=hash(i*0.37)*255;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255}t.putImageData(id,0,0);c.fillStyle=c.createPattern(T,'repeat');c.fillRect(0,0,W+512,H+512)}
+window.ready=(async()=>{for(const f of [`400 100px ${ANTON}`,`900 100px ${DISP}`,`800 50px ${DISP}`,`300 50px ${DISP}`,`700 30px ${MONO}`,`800 30px ${UI}`,`700 30px ${UI}`,`600 30px ${UI}`,`500 30px ${UI}`])await document.fonts.load(f);render(0);return true})();
+window.frame=(t,q)=>{render(t);return cv.toDataURL('image/jpeg',q||0.92)};
+window.DUR=DUR;
+</script></body></html>
