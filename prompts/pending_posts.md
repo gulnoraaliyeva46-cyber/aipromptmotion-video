@@ -100,3 +100,14 @@ Buni 1 kunda özingiz qilasiz — 12 ta video dars, özbek tilida, noldan.
 Saqlab qöying yoki döstingizga yuboring.
 👉 Direct'ga «KURS» deb yozing.
 #aipromptmotion #motiondesign #claudecode #aimontaj #reelsuz
+
+## 10) AIPromptMotion Reels: 1 tugma m13 (16-dek 16:20)
+run_once_at: 2026-12-16T16:20:00[Asia/Tashkent]
+video_url: https://gulnoraaliyeva46-cyber.github.io/aipromptmotion-video/reels/m13_ui_morph_v2.mp4
+caption:
+1 tugma = 30 ta video ⚡
+Render 3 daqiqa, avto-joylaş, Direct'ga «KURS» yozişyapti. Montajçimiz esa hali ham çoy içyapti ☕😹
+Buni 1 kunda özingiz qilasiz — 12 ta video dars, özbek tilida, noldan.
+Saqlab qöying yoki döstingizga yuboring.
+👉 Direct'ga «KURS» deb yozing.
+#aipromptmotion #motiondesign #claudecode #aimontaj #reelsuz
