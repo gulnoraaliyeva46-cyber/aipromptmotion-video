@@ -27,7 +27,7 @@ undan savol so'ralmasin, inputlar so'ralmasin — yetishmagan narsani o'zing sta
   params {video_url, share_to_feed: true, caption}. Xato bo'lsa qayta urinma.
 - Bo'sh vaqtlar (Toshkent): 08:40, 10:40, 12:50, 16:20, 19:10, 21:40, 22:30. Kuniga jami ≥5 post bo'lsin — avval list_triggers bilan o'sha kunni sana.
 
-## MUHIM (10-dek): scheduled run ichida create_trigger foydalanuvchi ruxsatisiz ishlamaydi. Post-tasklar tayyor matni `prompts/pending_posts.md` da — Begzodjon jonli suhbatda tasdiqlaganda yaratiladi. 10-dek: 5 post bor; 11-dek: 3 ta (m04/m05 ruxsat kutmoqda); 12-dek: 3 ta (m06/m07 ruxsat kutmoqda); 13-dek: 4 ta (m08 ruxsat kutmoqda). 11-dek 01:13 va 13:13 ishga tushishlarda ham create_trigger rad etildi. 14-dek: m09/m10 ruxsat kutmoqda (14-dekda boshqa post yo'q). 12-dek 01:13 ishga tushishda ham create_trigger rad etildi; 12-dek: 3 ta post bor (m06/m07 ruxsat kutmoqda), 13-dek: 4 ta (m08), 15-dek: m11/m12 ruxsat kutmoqda. 12-dek 13:13 ishga tushishda ham create_trigger rad etildi; 16-dek: m13 ruxsat kutmoqda. Navbatda 7+ tayyor video turibdi — yangi video yasashdan ko'ra ruxsat muhimroq.
+## MUHIM (10-dek): scheduled run ichida create_trigger foydalanuvchi ruxsatisiz ishlamaydi. Post-tasklar tayyor matni `prompts/pending_posts.md` da — Begzodjon jonli suhbatda tasdiqlaganda yaratiladi. 10-dek: 5 post bor; 11-dek: 3 ta (m04/m05 ruxsat kutmoqda); 12-dek: 3 ta (m06/m07 ruxsat kutmoqda); 13-dek: 4 ta (m08 ruxsat kutmoqda). 11-dek 01:13 va 13:13 ishga tushishlarda ham create_trigger rad etildi. 14-dek: m09/m10 ruxsat kutmoqda (14-dekda boshqa post yo'q). 12-dek 01:13 ishga tushishda ham create_trigger rad etildi; 12-dek: 3 ta post bor (m06/m07 ruxsat kutmoqda), 13-dek: 4 ta (m08), 15-dek: m11/m12 ruxsat kutmoqda. 12-dek 13:13 ishga tushishda ham create_trigger rad etildi; 16-dek: m13 ruxsat kutmoqda. 13-dek 01:13 ishga tushishda ham create_trigger rad etildi (m08 13-dek 16:20 uchun); 13-dek: 4 ta post bor, 14-dek: 0 ta (m09/m10/m14 ruxsat kutmoqda). Navbatda 11 ta tayyor video turibdi — yangi video yasashdan ko'ra ruxsat muhimroq.
 
 ## Navbat (QUEUE) — har kuni keyingi 2–3 tasini qil, holatini shu yerda yangila
 | id | prompt (library/) | holat |
@@ -45,7 +45,9 @@ undan savol so'ralmasin, inputlar so'ralmasin — yetishmagan narsani o'zing sta
 | m11_showreel_v3 | 01_showreel.md | TAYYOR 2026-12-12, joylash 15-dek 16:20 (post-task ruxsat kutmoqda — pending_posts.md; telefon → kino, 6 qadam, 23 s) |
 | m12_fast_ad_styles | 06_fast_ad.md | TAYYOR 2026-12-12, joylash 15-dek 21:40 (post-task ruxsat kutmoqda — pending_posts.md; light mode, 5 ta montaj uslubi, 16 s) |
 | m13_ui_morph_v2 | 02_ui_morph.md | TAYYOR 2026-12-12, joylash 16-dek 16:20 (post-task ruxsat kutmoqda — pending_posts.md; light mode, sotuv hikoyasi: 1 tugma → 30 video → Direct, 21 s) |
-| m14_keynote_v2 | 03_keynote_launch.md | KUTILMOQDA |
+| m14_keynote_v2 | 03_keynote_launch.md | TAYYOR 2026-12-13, joylash 14-dek 12:50 (post-task ruxsat kutmoqda — pending_posts.md; light keynote: söz→nuqta→iris→9 uslub→oltin soat→telefon→buyruq/render/joylandi, 22 s) |
+| m15_landing_v2 | 04_landing_flyover.md | KUTILMOQDA |
+| m16_product_sting_v2 | 05_product_sting.md | KUTILMOQDA |
 Navbat tugasa: har promptni yangi g'oya/mavzu bilan qayta ishlat (AI yangiliklari, tekin AI vositalari, kurs sotuvi).
 Begzodjon yangi prompt tashlasa — `library/` ga qo'sh va navbatga yoz.
 

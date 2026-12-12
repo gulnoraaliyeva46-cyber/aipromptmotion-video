@@ -111,3 +111,14 @@ Buni 1 kunda özingiz qilasiz — 12 ta video dars, özbek tilida, noldan.
 Saqlab qöying yoki döstingizga yuboring.
 👉 Direct'ga «KURS» deb yozing.
 #aipromptmotion #motiondesign #claudecode #aimontaj #reelsuz
+
+## 11) AIPromptMotion Reels: Keynote m14 (14-dek 12:50)
+run_once_at: 2026-12-14T12:50:00[Asia/Tashkent]
+video_url: https://gulnoraaliyeva46-cyber.github.io/aipromptmotion-video/reels/m14_keynote_v2.mp4
+caption:
+30 ta video. 1 buyruqda. 🎬
+Siz — 1 gap yozasiz. AI — render, rang, subtitr, joylaş. Montajçimiz hozir taqdimotni tomoşa qilib, qarsak çalyapti 😹
+Buni 1 kunda özingiz qilasiz — 12 ta video dars, özbek tilida, noldan.
+Saqlab qöying yoki döstingizga yuboring.
+👉 Direct'ga «KURS» deb yozing.
+#aipromptmotion #motiondesign #claudecode #aimontaj #reelsuz
