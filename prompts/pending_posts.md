@@ -144,3 +144,14 @@ Buni 1 kunda özingiz qilasiz — 12 ta video dars, özbek tilida, noldan.
 Saqlab qöying yoki döstingizga yuboring.
 👉 Direct'ga «KURS» deb yozing.
 #aipromptmotion #motiondesign #claudecode #aimontaj #reelsuz
+
+## 14) AIPromptMotion Reels: Kokteyl v2 m17 (15-dek 12:50)
+run_once_at: 2026-12-15T12:50:00[Asia/Tashkent]
+video_url: https://gulnoraaliyeva46-cyber.github.io/aipromptmotion-video/reels/m17_cocktail_v2.mp4
+caption:
+30 ta Reels retsepti 🍸 montajçisiz, 1 kunda
+50 ml telefon video, 20 ml özbekça gap, 30 ml Claude Code. Muz — 0 ta montajçi. Aralaştiring, 3 daqiqa — tayyor 😹
+Buni 1 kunda özingiz qilasiz — 12 ta video dars, özbek tilida, noldan.
+Saqlab qöying yoki döstingizga yuboring.
+👉 Direct'ga «KURS» deb yozing.
+#aipromptmotion #motiondesign #claudecode #aimontaj #reelsuz
