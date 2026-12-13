@@ -122,3 +122,25 @@ Buni 1 kunda özingiz qilasiz — 12 ta video dars, özbek tilida, noldan.
 Saqlab qöying yoki döstingizga yuboring.
 👉 Direct'ga «KURS» deb yozing.
 #aipromptmotion #motiondesign #claudecode #aimontaj #reelsuz
+
+## 12) AIPromptMotion Reels: Mijoz sayti m15 (14-dek 19:10)
+run_once_at: 2026-12-14T19:10:00[Asia/Tashkent]
+video_url: https://gulnoraaliyeva46-cyber.github.io/aipromptmotion-video/reels/m15_landing_v2.mp4
+caption:
+Mijozga sayt + reklama video — 1 buyruqda 🍽
+Somsa Ota uçun sayt yasadik, keyin uni 3D kinoga aylantirdik. Montajçi esa hali ham uxlayapti 😴😹
+Buni 1 kunda özingiz qilasiz — 12 ta video dars, özbek tilida, noldan.
+Saqlab qöying yoki döstingizga yuboring.
+👉 Direct'ga «KURS» deb yozing.
+#aipromptmotion #motiondesign #claudecode #aimontaj #reelsuz
+
+## 13) AIPromptMotion Reels: Kurs içida m16 (14-dek 10:40)
+run_once_at: 2026-12-14T10:40:00[Asia/Tashkent]
+video_url: https://gulnoraaliyeva46-cyber.github.io/aipromptmotion-video/reels/m16_product_sting_v2.mp4
+caption:
+Kurs içida nima bor? 12 dars → noldan 30 ta reels 🎬
+Claude Code örnatişdan boşlab montaj, subtitr va ovozgaça. Montajçimiz bu videoni körib "menga ham kurs kerak" dedi 😹
+Buni 1 kunda özingiz qilasiz — 12 ta video dars, özbek tilida, noldan.
+Saqlab qöying yoki döstingizga yuboring.
+👉 Direct'ga «KURS» deb yozing.
+#aipromptmotion #motiondesign #claudecode #aimontaj #reelsuz
